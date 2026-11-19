@@ -1,0 +1,22 @@
+{
+  "source": "artifacts/tdas_refactor_2026_11_16/before/figures/figure2_coordination.pdf",
+  "source_sha256": "59b8b82d8ee20ae814dc46b2fbafb96403f8bc00e916f9522be0c1c6d42a6511",
+  "clip": [
+    0.0,
+    0.0,
+    864.0,
+    416.25
+  ],
+  "role": "Approved static architecture illustration; simulation panels are regenerated",
+  "label_update": {
+    "script": "scripts/update_module_diagrams.py",
+    "date": "2026-11-16",
+    "reason": "Match learned-only HPC inputs and single-action MOTOR in manuscript cohort",
+    "replacements": [
+      {
+        "old": "planning actions from sensory forecasts",
+        "new": "choosing actions from sensory forecasts"
+      }
+    ]
+  }
+}

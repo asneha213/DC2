@@ -1,0 +1,41 @@
+[
+  {
+    "asset": "figure4_architecture.pdf",
+    "source": "artifacts/tdas_refactor_2026_11_16/before/figures/placefields_four_regions.pdf",
+    "source_sha256": "a70d4fa6daeec718e90fe59997f56b18599da00a1dbc3dffabcc11bb2a6bc6c9",
+    "clip": [
+      0,
+      0,
+      1152,
+      713.2
+    ],
+    "role": "Static approved illustration/experimental comparison; not simulated results",
+    "label_update": {
+      "script": "scripts/update_module_diagrams.py",
+      "date": "2026-11-16",
+      "reason": "Match learned-only HPC inputs and single-action MOTOR in manuscript cohort",
+      "replacements": [
+        {
+          "old": "+ sensory features",
+          "new": "(learned input only)"
+        },
+        {
+          "old": "visual message",
+          "new": "PPO message"
+        }
+      ]
+    }
+  },
+  {
+    "asset": "figure5_experimental.pdf",
+    "source": "artifacts/tdas_refactor_2026_11_16/before/figures/figure5_combined.pdf",
+    "source_sha256": "8e47137b5c46849af9ae25911aa88797ae9d615ff16ee9b4dae7e1cb4cf25943",
+    "clip": [
+      0,
+      295,
+      1152,
+      590
+    ],
+    "role": "Static approved illustration/experimental comparison; not simulated results"
+  }
+]

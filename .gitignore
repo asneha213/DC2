@@ -1,0 +1,52 @@
+# Experiments stay local; the repository contains source and manuscript assets.
+/artifacts/
+/results*/
+/tmp/
+/output/
+/data/
+/refs/
+/ppt/
+/explainers/
+/scrap/
+/.codex*/
+/*.png
+/four_module_non_joint_*.txt
+/joint_corrections_v2.txt
+
+# Python environments and generated files.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+.DS_Store
+.env
+.env.*
+*.pt
+*.pth
+
+# Keep manuscript source and figures, not temporary TeX outputs/backups.
+*.aux
+*.log
+*.out
+*.fls
+*.blg
+*.fdb_latexmk
+*.synctex.gz
+*.bak
+
+# Earlier manuscript drafts and talks remain local.
+/HPC_LESION.md
+/paper/*.zip
+/paper/cosyne/
+/paper/brain-wide representations/FOUR_MODULE_UPDATE.txt
+/paper/brain-wide representations/Predictive*.pdf
+/paper/brain-wide representations/manuscript_figure5_repeated_laps.pdf
+/paper/brain-wide representations/orcid.pdf
+/paper/brain-wide representations/template.bbl
+/paper/brain-wide representations/texs/*
+!/paper/brain-wide representations/texs/simulated_bold_methods.tex

@@ -1,0 +1,27 @@
+{
+  "threads": 1,
+  "updates": 550,
+  "envs": 48,
+  "eval_episodes": 120,
+  "horizon": 128,
+  "plan_len": 1,
+  "dim": 8,
+  "seed": 1,
+  "seeds": 1,
+  "lr": 0.0003,
+  "local_coef": 0.6,
+  "plan_coef": 0.0,
+  "gamma": 0.985,
+  "gae_lambda": 0.95,
+  "clip": 0.2,
+  "value_coef": 0.5,
+  "entropy_coef": 0.002,
+  "ppo_epochs": 4,
+  "seq_len": 32,
+  "eval_every": 25,
+  "batch_envs": 24,
+  "print_every": 25,
+  "regimes": [
+    "prediction"
+  ]
+}

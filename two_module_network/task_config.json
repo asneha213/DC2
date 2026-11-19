@@ -1,0 +1,16 @@
+{
+  "persistence": 0.5,
+  "probe_amplitude": 0.5,
+  "probe_probability": 0.25,
+  "noise_sd": 0.025,
+  "sensory_delay": 3,
+  "action_delay": 10,
+  "efference_delay": 2,
+  "communication_delay": 2,
+  "horizon": 128,
+  "target_kind": "multisine",
+  "plant_kind": "linear",
+  "steady_state_authority": 1.2,
+  "probe_start": 20,
+  "probe_mode": "bounded_mix"
+}
