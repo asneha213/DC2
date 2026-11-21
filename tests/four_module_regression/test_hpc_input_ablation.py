@@ -1,6 +1,7 @@
 import torch
 from four_module_network import predictive_communication as m
-from four_module_network.hpc_input_ablation import mask_hpc_input, training_runtime
+from four_module_network._support.hpc_input_ablation import mask_hpc_input
+from four_module_network._support.hpc_input_ablation import training_runtime
 
 
 def test_mask_preserves_ec_learned_input_and_targets_in_replay():

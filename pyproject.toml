@@ -22,7 +22,7 @@ include = ["two_module_network*", "four_module_network*"]
 
 [tool.setuptools.package-data]
 two_module_network = ["*.json", "manuscript_assets/*.pdf", "manuscript_assets/*.json"]
-four_module_network = ["manuscript_assets/*.pdf", "manuscript_assets/*.json"]
+four_module_network = ["sections.json", "manuscript_assets/*.pdf", "manuscript_assets/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

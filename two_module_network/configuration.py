@@ -9,7 +9,7 @@ inspect, while each saved checkpoint still records both for reproducibility.
 import json
 from pathlib import Path
 
-from .task import TaskConfig
+from two_module_network.task import TaskConfig
 
 
 PACKAGE = Path(__file__).resolve().parent

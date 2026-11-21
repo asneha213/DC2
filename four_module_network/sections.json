@@ -1,0 +1,556 @@
+[
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "4a",
+    "title": "Reward-guided navigation",
+    "label": "methods:navigation-system",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "Config"
+      ],
+      [
+        "four_module_network.tdas",
+        "VariableGainCorridor"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/methods/m01_figure_4a_reward_guided_navigation.py",
+    "module": "four_module_network.methods.m01_figure_4a_reward_guided_navigation"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "4a",
+    "title": "Four-module network description",
+    "label": "methods:navigation-network",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "TensorDelayQueue"
+      ],
+      [
+        "four_module_network.tdas",
+        "PredictiveVisHpc"
+      ],
+      [
+        "four_module_network.tdas",
+        "BasalGanglia"
+      ],
+      [
+        "four_module_network.tdas",
+        "MotorPolicy"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/methods/m02_figure_4a_four_module_network_description.py",
+    "module": "four_module_network.methods.m02_figure_4a_four_module_network_description"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "4b",
+    "title": "Visual module VIS",
+    "label": "methods:vis",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "PredictiveVisHpc"
+      ],
+      [
+        "four_module_network.tdas",
+        "future_visual_targets"
+      ],
+      [
+        "four_module_network.tdas",
+        "update_representation"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/methods/m03_figure_4b_visual_module_vis.py",
+    "module": "four_module_network.methods.m03_figure_4b_visual_module_vis"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "4b",
+    "title": "Hippocampal module HPC",
+    "label": "methods:hpc",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "PredictiveVisHpc"
+      ],
+      [
+        "four_module_network.tdas",
+        "sensory_successor_targets"
+      ],
+      [
+        "four_module_network.tdas",
+        "hpc_local_loss"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/methods/m04_figure_4b_hippocampal_module_hpc.py",
+    "module": "four_module_network.methods.m04_figure_4b_hippocampal_module_hpc"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "4b",
+    "title": "Basal ganglia module BG",
+    "label": "methods:bg",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "BasalGanglia"
+      ],
+      [
+        "four_module_network.tdas",
+        "bg_discounted_targets"
+      ],
+      [
+        "four_module_network.tdas",
+        "bg_event_targets"
+      ],
+      [
+        "four_module_network.tdas",
+        "update_bg"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/methods/m05_figure_4b_basal_ganglia_module_bg.py",
+    "module": "four_module_network.methods.m05_figure_4b_basal_ganglia_module_bg"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "4b",
+    "title": "Motor module MOTOR",
+    "label": "methods:motor",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "MotorPolicy"
+      ],
+      [
+        "four_module_network.tdas",
+        "collect_rollout"
+      ],
+      [
+        "four_module_network.tdas",
+        "gae"
+      ],
+      [
+        "four_module_network.tdas",
+        "ppo_update"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/methods/m06_figure_4b_motor_module_motor.py",
+    "module": "four_module_network.methods.m06_figure_4b_motor_module_motor"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "5a",
+    "title": "Spatial tuning analysis",
+    "label": "methods:spatial-tuning",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "classify_units_from_fit"
+      ],
+      [
+        "four_module_network.tdas",
+        "tuning"
+      ],
+      [
+        "four_module_network._support.figure5a_d",
+        "main"
+      ]
+    ],
+    "actions": {
+      "fit": {
+        "module": "four_module_network._support.section_checks",
+        "args": [
+          "spatial"
+        ]
+      }
+    },
+    "note": "",
+    "script": "four_module_network/methods/m07_figure_5a_spatial_tuning_analysis.py",
+    "module": "four_module_network.methods.m07_figure_5a_spatial_tuning_analysis"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "5c_d",
+    "title": "Time-varying encoding of task variables and selectivity analysis",
+    "label": "methods:encoding",
+    "components": [
+      [
+        "four_module_network._support._encoding",
+        "run"
+      ]
+    ],
+    "actions": {
+      "fit": {
+        "module": "four_module_network._support.figure5m_n_multiseed",
+        "args": []
+      }
+    },
+    "note": "The cohort runner shares evaluation data and computes encoding and population-decoding summaries together.",
+    "script": "four_module_network/methods/m08_figure_5c_d_time_varying_encoding_of_task_variables_and_selectivity_analysis.py",
+    "module": "four_module_network.methods.m08_figure_5c_d_time_varying_encoding_of_task_variables_and_selectivity_analysis"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "5e_f",
+    "title": "Population decoding of navigation variables and reward outcome",
+    "label": "methods:navigation-population-decoding",
+    "components": [
+      [
+        "four_module_network._support._decoding",
+        "fit"
+      ],
+      [
+        "four_module_network._support._decoding",
+        "run"
+      ],
+      [
+        "four_module_network._support._reward",
+        "decode"
+      ],
+      [
+        "four_module_network._support.figure5m_n_multiseed",
+        "reward_panel"
+      ]
+    ],
+    "actions": {
+      "fit": {
+        "module": "four_module_network._support.figure5m_n_multiseed",
+        "args": []
+      }
+    },
+    "note": "The cohort runner shares evaluation data and computes encoding and population-decoding summaries together.",
+    "script": "four_module_network/methods/m09_figure_5e_f_population_decoding_of_navigation_variables_and_reward_outcome.py",
+    "module": "four_module_network.methods.m09_figure_5e_f_population_decoding_of_navigation_variables_and_reward_outcome"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "6a",
+    "title": "Population decoding after selective communication perturbations",
+    "label": "methods:coordination-interventions",
+    "components": [
+      [
+        "four_module_network._support.channel_population_autonomous",
+        "fit_ridge"
+      ],
+      [
+        "four_module_network._support.channel_population_autonomous",
+        "run"
+      ],
+      [
+        "four_module_network._support.channel_population_autonomous",
+        "summarize"
+      ]
+    ],
+    "actions": {
+      "evaluate": {
+        "module": "four_module_network._support.channel_population_autonomous",
+        "args": []
+      },
+      "fdr": {
+        "module": "four_module_network._support.section_checks",
+        "args": [
+          "fdr"
+        ]
+      }
+    },
+    "note": "Autonomous intact/silenced runs, separate decoder fits, and BH FDR over all 196 comparisons. No matched trajectory replay.",
+    "script": "four_module_network/methods/m10_figure_6a_population_decoding_after_selective_communication_perturbations.py",
+    "module": "four_module_network.methods.m10_figure_6a_population_decoding_after_selective_communication_perturbations"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "6b",
+    "title": "BOLD generated from activity magnitude",
+    "label": "methods:bold-magnitude",
+    "components": [
+      [
+        "four_module_network._support._bold",
+        "forward"
+      ],
+      [
+        "four_module_network._support.bold_permutation",
+        "run"
+      ]
+    ],
+    "actions": {
+      "fit": {
+        "module": "four_module_network._support.bold_normalization_cohort",
+        "args": []
+      },
+      "aggregate": {
+        "module": "four_module_network._support.bold_normalization_comparison",
+        "function": "main",
+        "args": []
+      },
+      "permutations": {
+        "module": "four_module_network._support.bold_permutation_workflow",
+        "args": []
+      },
+      "summarize-null": {
+        "module": "four_module_network._support.bold_permutation_plot",
+        "function": "main",
+        "args": []
+      },
+      "landmark-insertion": {
+        "module": "four_module_network._support.landmark_surprise",
+        "args": []
+      },
+      "landmark-context": {
+        "module": "four_module_network._support.landmark_context",
+        "args": []
+      }
+    },
+    "note": "This section displays the activity proxy. Fits and permutations compute both proxies jointly to preserve the published correction families and matched noise.",
+    "script": "four_module_network/methods/m11_figure_6b_bold_generated_from_activity_magnitude.py",
+    "module": "four_module_network.methods.m11_figure_6b_bold_generated_from_activity_magnitude"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "methods",
+    "figure": "6c",
+    "title": "BOLD generated from hidden-state updating",
+    "label": "methods:bold-updating",
+    "components": [
+      [
+        "four_module_network._support._bold",
+        "forward"
+      ],
+      [
+        "four_module_network._support.bold_permutation",
+        "run"
+      ]
+    ],
+    "actions": {
+      "fit": {
+        "module": "four_module_network._support.bold_normalization_cohort",
+        "args": []
+      },
+      "aggregate": {
+        "module": "four_module_network._support.bold_normalization_comparison",
+        "function": "main",
+        "args": []
+      },
+      "permutations": {
+        "module": "four_module_network._support.bold_permutation_workflow",
+        "args": []
+      },
+      "summarize-null": {
+        "module": "four_module_network._support.bold_permutation_plot",
+        "function": "main",
+        "args": []
+      },
+      "landmark-insertion": {
+        "module": "four_module_network._support.landmark_surprise",
+        "args": []
+      },
+      "landmark-context": {
+        "module": "four_module_network._support.landmark_context",
+        "args": []
+      }
+    },
+    "note": "This section displays the updating proxy. Fits and permutations compute both proxies jointly to preserve the published correction families and matched noise.",
+    "script": "four_module_network/methods/m12_figure_6c_bold_generated_from_hidden_state_updating.py",
+    "module": "four_module_network.methods.m12_figure_6c_bold_generated_from_hidden_state_updating"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "appendix",
+    "figure": "4b",
+    "title": "Visual architecture and learning",
+    "label": "app:navigation-vis-diagram",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "PredictiveVisHpc"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/appendix/a01_figure_4b_visual_architecture_and_learning.py",
+    "module": "four_module_network.appendix.a01_figure_4b_visual_architecture_and_learning"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "appendix",
+    "figure": "4b",
+    "title": "Hippocampal architecture and learning",
+    "label": "app:navigation-hpc-diagram",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "PredictiveVisHpc"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/appendix/a02_figure_4b_hippocampal_architecture_and_learning.py",
+    "module": "four_module_network.appendix.a02_figure_4b_hippocampal_architecture_and_learning"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "appendix",
+    "figure": "4b",
+    "title": "Basal ganglia architecture and learning",
+    "label": "app:navigation-bg-diagram",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "BasalGanglia"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/appendix/a03_figure_4b_basal_ganglia_architecture_and_learning.py",
+    "module": "four_module_network.appendix.a03_figure_4b_basal_ganglia_architecture_and_learning"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "appendix",
+    "figure": "4b",
+    "title": "Motor architecture and learning",
+    "label": "app:navigation-motor-diagram",
+    "components": [
+      [
+        "four_module_network.tdas",
+        "MotorPolicy"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "four_module_network._support.train_snapshot_batch",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/appendix/a04_figure_4b_motor_architecture_and_learning.py",
+    "module": "four_module_network.appendix.a04_figure_4b_motor_architecture_and_learning"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "appendix",
+    "figure": "6b_c",
+    "title": "Paired module comparisons",
+    "label": "app:bold-pairwise",
+    "components": [
+      [
+        "four_module_network._support.bold_roi_analysis",
+        "analyze"
+      ],
+      [
+        "four_module_network._support.bold_roi_analysis",
+        "plots"
+      ]
+    ],
+    "actions": {
+      "analyze": {
+        "module": "four_module_network._support.bold_roi_analysis",
+        "function": "main",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "four_module_network/appendix/a05_figure_6b_c_paired_module_comparisons.py",
+    "module": "four_module_network.appendix.a05_figure_6b_c_paired_module_comparisons"
+  },
+  {
+    "package": "four_module_network",
+    "kind": "appendix",
+    "figure": "6b_c",
+    "title": "Time-conversion and noise sensitivity",
+    "label": "app:bold-assumptions",
+    "components": [
+      [
+        "four_module_network._support.bold_assumption_sweep",
+        "prepare"
+      ],
+      [
+        "four_module_network._support.bold_assumption_sweep",
+        "run"
+      ]
+    ],
+    "actions": {
+      "fit": {
+        "module": "four_module_network._support.bold_assumption_sweep",
+        "args": []
+      },
+      "plot": {
+        "module": "four_module_network._support.bold_assumption_sweep_plot",
+        "function": "main",
+        "args": []
+      }
+    },
+    "note": "Retained in the manuscript source under an inactive additional-analyses block; not displayed in the current PDF.",
+    "script": "four_module_network/appendix/a06_figure_6b_c_time_conversion_and_noise_sensitivity.py",
+    "module": "four_module_network.appendix.a06_figure_6b_c_time_conversion_and_noise_sensitivity"
+  }
+]

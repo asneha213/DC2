@@ -3,7 +3,8 @@ import numpy as np
 import pytest
 import torch
 from four_module_network import predictive_communication as m
-from four_module_network.causal_communication import collect, PATHWAYS
+from four_module_network._support.causal_communication import collect
+from four_module_network._support.causal_communication import PATHWAYS
 from four_module_network._paths import RESULTS
 
 

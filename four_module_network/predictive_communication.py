@@ -11,6 +11,6 @@ if __name__ == "__main__":
 
     runpy.run_module("four_module_network.tdas", run_name="__main__")
 else:
-    from . import tdas
+    from four_module_network import tdas
 
     sys.modules[__name__] = tdas

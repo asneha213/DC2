@@ -50,3 +50,6 @@ dist/
 /paper/brain-wide representations/template.bbl
 /paper/brain-wide representations/texs/*
 !/paper/brain-wide representations/texs/simulated_bold_methods.tex
+
+# Local manuscript review snapshots (the current manuscript is template.pdf).
+/paper/brain-wide representations/manuscript_*.pdf

@@ -2,7 +2,7 @@ import json
 import numpy as np
 import pandas as pd
 import torch
-from four_module_network import figure5m_n_multiseed as f
+from four_module_network._support import figure5m_n_multiseed as f
 
 
 def test_reward_classifier_uses_physical_outcome_with_sensory_delay(tmp_path,monkeypatch):

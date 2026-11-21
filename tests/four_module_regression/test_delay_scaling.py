@@ -2,7 +2,8 @@ from dataclasses import asdict
 import pytest
 import torch
 from four_module_network import predictive_communication as m
-from four_module_network._delays import scaled_communication_config, SCALED_PATHWAYS
+from four_module_network._support._delays import scaled_communication_config
+from four_module_network._support._delays import SCALED_PATHWAYS
 
 
 @pytest.mark.parametrize("scale", [2, 3])

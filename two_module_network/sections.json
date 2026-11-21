@@ -1,0 +1,532 @@
+[
+  {
+    "package": "two_module_network",
+    "kind": "methods",
+    "figure": "2c",
+    "title": "Task and environment dynamics",
+    "label": "methods:tracking-task",
+    "components": [
+      [
+        "two_module_network.task",
+        "TaskConfig"
+      ],
+      [
+        "two_module_network.task",
+        "TrackingTask"
+      ],
+      [
+        "two_module_network.task",
+        "local_sensory_targets"
+      ]
+    ],
+    "actions": {
+      "check": {
+        "module": "two_module_network._support.section_checks",
+        "args": [
+          "task"
+        ]
+      }
+    },
+    "note": "",
+    "script": "two_module_network/methods/m01_figure_2c_task_and_environment_dynamics.py",
+    "module": "two_module_network.methods.m01_figure_2c_task_and_environment_dynamics"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "methods",
+    "figure": "2b",
+    "title": "Sensory module predictive objective and communication",
+    "label": "methods:tracking-sensory",
+    "components": [
+      [
+        "two_module_network.tdas",
+        "Sender"
+      ],
+      [
+        "two_module_network.task",
+        "local_sensory_targets"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "two_module_network._support.factorial.run_longer",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/methods/m02_figure_2b_sensory_module_predictive_objective_and_communication.py",
+    "module": "two_module_network.methods.m02_figure_2b_sensory_module_predictive_objective_and_communication"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "methods",
+    "figure": "2b",
+    "title": "Motor module action generation and reinforcement learning",
+    "label": "methods:tracking-motor",
+    "components": [
+      [
+        "two_module_network.tdas",
+        "Motor"
+      ],
+      [
+        "two_module_network._support.factorial.training",
+        "run"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "two_module_network._support.factorial.run_longer",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/methods/m03_figure_2b_motor_module_action_generation_and_reinforcement_learning.py",
+    "module": "two_module_network.methods.m03_figure_2b_motor_module_action_generation_and_reinforcement_learning"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "methods",
+    "figure": "2",
+    "title": "Delayed sensorimotor loop training procedure",
+    "label": "methods:tracking-training",
+    "components": [
+      [
+        "two_module_network._support.factorial.training",
+        "run"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "two_module_network._support.factorial.run_longer",
+        "args": []
+      },
+      "train-one": {
+        "module": "two_module_network._support.factorial.train",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/methods/m04_figure_2_delayed_sensorimotor_loop_training_procedure.py",
+    "module": "two_module_network.methods.m04_figure_2_delayed_sensorimotor_loop_training_procedure"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "methods",
+    "figure": "2d_e",
+    "title": "Comparison with theoretical controls",
+    "label": "methods:tracking-controls",
+    "components": [
+      [
+        "two_module_network._support.factorial.training",
+        "build_models"
+      ],
+      [
+        "two_module_network._support.factorial.figure2c_e",
+        "replay"
+      ]
+    ],
+    "actions": {
+      "evaluate": {
+        "module": "two_module_network._support.factorial.evaluate_longer",
+        "args": []
+      },
+      "train": {
+        "module": "two_module_network._support.factorial.run_longer",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/methods/m05_figure_2d_e_comparison_with_theoretical_controls.py",
+    "module": "two_module_network.methods.m05_figure_2d_e_comparison_with_theoretical_controls"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "methods",
+    "figure": "2f",
+    "title": "Test-time efference copy ablation",
+    "label": "methods:tracking-ablation",
+    "components": [
+      [
+        "two_module_network._support._evaluation",
+        "replay"
+      ]
+    ],
+    "actions": {
+      "evaluate": {
+        "module": "two_module_network._support.factorial.acute_ec_longer",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/methods/m06_figure_2f_test_time_efference_copy_ablation.py",
+    "module": "two_module_network.methods.m06_figure_2f_test_time_efference_copy_ablation"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "methods",
+    "figure": "3a",
+    "title": "Population decoding analysis",
+    "label": "methods:population-decoding",
+    "components": [
+      [
+        "two_module_network._support._analysis",
+        "decoding"
+      ],
+      [
+        "two_module_network._support._evaluation",
+        "decode"
+      ]
+    ],
+    "actions": {
+      "fit": {
+        "module": "two_module_network._support.factorial.figure3_longer",
+        "args": [
+          "--stage",
+          "decoding"
+        ]
+      }
+    },
+    "note": "The shared fit also produces the input-history baselines for Figure 3b.",
+    "script": "two_module_network/methods/m07_figure_3a_population_decoding_analysis.py",
+    "module": "two_module_network.methods.m07_figure_3a_population_decoding_analysis"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "methods",
+    "figure": "3b",
+    "title": "Input-history decoding baselines",
+    "label": "methods:history-decoding",
+    "components": [
+      [
+        "two_module_network._support._analysis",
+        "decoding"
+      ],
+      [
+        "two_module_network._support.factorial.figure3_population",
+        "draw_history"
+      ]
+    ],
+    "actions": {
+      "fit": {
+        "module": "two_module_network._support.factorial.figure3_longer",
+        "args": [
+          "--stage",
+          "decoding"
+        ]
+      }
+    },
+    "note": "Uses the published 21-step sensory/EC baseline, not the separate historical full-history experiment.",
+    "script": "two_module_network/methods/m08_figure_3b_input_history_decoding_baselines.py",
+    "module": "two_module_network.methods.m08_figure_3b_input_history_decoding_baselines"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "methods",
+    "figure": "3c_g",
+    "title": "Empirical signatures of TADS",
+    "label": "methods:empirical-signatures",
+    "components": [
+      [
+        "two_module_network._support._probes",
+        "recompute"
+      ],
+      [
+        "two_module_network._support.factorial.no_probe_message_shuffle",
+        "evaluate"
+      ]
+    ],
+    "actions": {
+      "evaluate": {
+        "module": "two_module_network._support.factorial.figure3_longer",
+        "args": [
+          "--stage",
+          "interventions"
+        ]
+      }
+    },
+    "note": "",
+    "script": "two_module_network/methods/m09_figure_3c_g_empirical_signatures_of_tads.py",
+    "module": "two_module_network.methods.m09_figure_3c_g_empirical_signatures_of_tads"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2c",
+    "title": "Task development and independent validation",
+    "label": "app:task-development",
+    "components": [
+      [
+        "two_module_network.task",
+        "TaskConfig"
+      ],
+      [
+        "two_module_network.task",
+        "TrackingTask"
+      ]
+    ],
+    "actions": {
+      "check": {
+        "module": "two_module_network._support.section_checks",
+        "args": [
+          "task"
+        ]
+      }
+    },
+    "note": "The task smoke check validates execution of the selected environment; the historical parameter-selection sweep is documented in the manuscript, but its original sweep runner is not present in this checkout.",
+    "script": "two_module_network/appendix/a01_figure_2c_task_development_and_independent_validation.py",
+    "module": "two_module_network.appendix.a01_figure_2c_task_development_and_independent_validation"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2b",
+    "title": "Sensory architecture and learning",
+    "label": "app:tracking-sensory-diagram",
+    "components": [
+      [
+        "two_module_network.tdas",
+        "Sender"
+      ],
+      [
+        "two_module_network.task",
+        "local_sensory_targets"
+      ]
+    ],
+    "actions": {},
+    "note": "",
+    "script": "two_module_network/appendix/a02_figure_2b_sensory_architecture_and_learning.py",
+    "module": "two_module_network.appendix.a02_figure_2b_sensory_architecture_and_learning"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2b",
+    "title": "Motor architecture and learning",
+    "label": "app:tracking-motor-diagram",
+    "components": [
+      [
+        "two_module_network.tdas",
+        "Motor"
+      ],
+      [
+        "two_module_network._support.factorial.training",
+        "run"
+      ]
+    ],
+    "actions": {},
+    "note": "",
+    "script": "two_module_network/appendix/a03_figure_2b_motor_architecture_and_learning.py",
+    "module": "two_module_network.appendix.a03_figure_2b_motor_architecture_and_learning"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2",
+    "title": "Training validation and learning curves",
+    "label": "app:tracking-training-details",
+    "components": [
+      [
+        "two_module_network._support.factorial.run_longer",
+        "train_one"
+      ],
+      [
+        "two_module_network._support.factorial.run_longer",
+        "plot_curves"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "two_module_network._support.factorial.run_longer",
+        "args": []
+      },
+      "plot": {
+        "module": "two_module_network._support.section_checks",
+        "args": [
+          "learning-curves"
+        ]
+      }
+    },
+    "note": "",
+    "script": "two_module_network/appendix/a04_figure_2_training_validation_and_learning_curves.py",
+    "module": "two_module_network.appendix.a04_figure_2_training_validation_and_learning_curves"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2",
+    "title": "Optimization and training schedule",
+    "label": "app:tracking-optimization",
+    "components": [
+      [
+        "two_module_network._support.factorial.training",
+        "run"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "two_module_network._support.factorial.run_longer",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/appendix/a05_figure_2_optimization_and_training_schedule.py",
+    "module": "two_module_network.appendix.a05_figure_2_optimization_and_training_schedule"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2",
+    "title": "Validation checkpoint selection and reuse",
+    "label": "app:tracking-validation",
+    "components": [
+      [
+        "two_module_network._support.factorial.run_longer",
+        "train_one"
+      ],
+      [
+        "two_module_network._support._evaluation",
+        "restore"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "two_module_network._support.factorial.run_longer",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/appendix/a06_figure_2_validation_checkpoint_selection_and_reuse.py",
+    "module": "two_module_network.appendix.a06_figure_2_validation_checkpoint_selection_and_reuse"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2",
+    "title": "Extended training and complete cohort",
+    "label": "app:tracking-extended",
+    "components": [
+      [
+        "two_module_network._support.factorial.run_longer",
+        "main"
+      ]
+    ],
+    "actions": {
+      "train": {
+        "module": "two_module_network._support.factorial.run_longer",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/appendix/a07_figure_2_extended_training_and_complete_cohort.py",
+    "module": "two_module_network.appendix.a07_figure_2_extended_training_and_complete_cohort"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2",
+    "title": "Training duration and learning curves",
+    "label": "app:tracking-learning-curves",
+    "components": [
+      [
+        "two_module_network._support.factorial.run_longer",
+        "plot_curves"
+      ]
+    ],
+    "actions": {
+      "plot": {
+        "module": "two_module_network._support.section_checks",
+        "args": [
+          "learning-curves"
+        ]
+      }
+    },
+    "note": "",
+    "script": "two_module_network/appendix/a08_figure_2_training_duration_and_learning_curves.py",
+    "module": "two_module_network.appendix.a08_figure_2_training_duration_and_learning_curves"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2d_e",
+    "title": "Matched comparison conditions",
+    "label": "app:tracking-conditions",
+    "components": [
+      [
+        "two_module_network._support.factorial.training",
+        "build_models"
+      ],
+      [
+        "two_module_network._support.factorial.figure2c_e",
+        "replay"
+      ]
+    ],
+    "actions": {
+      "evaluate": {
+        "module": "two_module_network._support.factorial.evaluate_longer",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/appendix/a09_figure_2d_e_matched_comparison_conditions.py",
+    "module": "two_module_network.appendix.a09_figure_2d_e_matched_comparison_conditions"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "2d_f",
+    "title": "Held-out evaluation and paired trajectories",
+    "label": "app:tracking-evaluation",
+    "components": [
+      [
+        "two_module_network._support.factorial.figure2c_e",
+        "replay"
+      ],
+      [
+        "two_module_network._support._evaluation",
+        "replay"
+      ]
+    ],
+    "actions": {
+      "evaluate": {
+        "module": "two_module_network._support.factorial.evaluate_longer",
+        "args": []
+      },
+      "ablate": {
+        "module": "two_module_network._support.factorial.acute_ec_longer",
+        "args": []
+      }
+    },
+    "note": "",
+    "script": "two_module_network/appendix/a10_figure_2d_f_held_out_evaluation_and_paired_trajectories.py",
+    "module": "two_module_network.appendix.a10_figure_2d_f_held_out_evaluation_and_paired_trajectories"
+  },
+  {
+    "package": "two_module_network",
+    "kind": "appendix",
+    "figure": "3g",
+    "title": "Closed-loop sensory-message shuffling",
+    "label": "app:tracking-message-shuffling",
+    "components": [
+      [
+        "two_module_network._support.factorial.no_probe_message_shuffle",
+        "replay"
+      ],
+      [
+        "two_module_network._support.factorial.no_probe_message_shuffle",
+        "evaluate"
+      ]
+    ],
+    "actions": {
+      "evaluate": {
+        "module": "two_module_network._support.factorial.figure3_longer",
+        "args": [
+          "--stage",
+          "interventions"
+        ]
+      }
+    },
+    "note": "Runs the same trained-cohort intervention pipeline as Methods Figure 3c\u2013g, including shuffling.",
+    "script": "two_module_network/appendix/a11_figure_3g_closed_loop_sensory_message_shuffling.py",
+    "module": "two_module_network.appendix.a11_figure_3g_closed_loop_sensory_message_shuffling"
+  }
+]

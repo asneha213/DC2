@@ -13,8 +13,12 @@ from threadpoolctl import threadpool_limits
 
 from two_module_network import predictive_communication as new
 from two_module_network import task
-from two_module_network import _evaluation, _statistics, _selectivity
-from two_module_network._paths import ROOT, checkpoint_path, REGIMES
+from two_module_network._support import _evaluation
+from two_module_network._support import _statistics
+from two_module_network._support import _selectivity
+from two_module_network._paths import ROOT
+from two_module_network._paths import checkpoint_path
+from two_module_network._paths import REGIMES
 
 REFERENCE = ROOT / "scrap/two_module_refactor_reference_2026-11-10"
 

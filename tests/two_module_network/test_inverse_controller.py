@@ -2,8 +2,10 @@
 
 from dataclasses import replace
 import numpy as np
-from two_module_network.task import TaskConfig, TrackingTask
-from two_module_network.factorial.inverse_controller import command, replay
+from two_module_network.task import TaskConfig
+from two_module_network.task import TrackingTask
+from two_module_network._support.factorial.inverse_controller import command
+from two_module_network._support.factorial.inverse_controller import replay
 
 
 def test_queue_prediction_and_inverse_hit_noiseless_future_target():

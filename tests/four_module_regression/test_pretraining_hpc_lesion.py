@@ -2,8 +2,8 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 import torch
-from four_module_network.hpc_input_ablation import training_runtime
-from four_module_network._delays import scaled_communication_config
+from four_module_network._support.hpc_input_ablation import training_runtime
+from four_module_network._support._delays import scaled_communication_config
 
 
 def test_pretraining_lesion_stays_silent_and_other_modules_learn(tmp_path):

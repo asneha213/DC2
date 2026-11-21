@@ -7,7 +7,7 @@ import pytest
 from two_module_network.configuration import training_settings
 from threadpoolctl import threadpool_limits
 from two_module_network import predictive_communication as original
-from two_module_network.factorial import training
+from two_module_network._support.factorial import training
 from two_module_network._paths import checkpoint_path
 from two_module_network.task import local_sensory_targets
 
@@ -77,8 +77,9 @@ def test_predictive_ec_training_matches_original(tmp_path):
 
 @pytest.mark.requires_files("results_decorrelated_three_training/prediction_seed_1/checkpoints/prediction_seed_1_best.pt")
 def test_replay_matches_manuscript_predictive_model():
-    from two_module_network.factorial.figure2c_e import replay
-    from two_module_network._evaluation import replay as old_replay, restore
+    from two_module_network._support.factorial.figure2c_e import replay
+    from two_module_network._support._evaluation import replay as old_replay
+    from two_module_network._support._evaluation import restore
     a,b,saved=restore(checkpoint_path('prediction',1))
     for remove in (False,True):
         x=old_replay(a,b,saved,91000001,3,remove)
@@ -88,7 +89,7 @@ def test_replay_matches_manuscript_predictive_model():
 
 
 def test_zeroed_ec_is_unavailable_in_both_objectives():
-    from two_module_network.factorial.figure2c_e import replay
+    from two_module_network._support.factorial.figure2c_e import replay
     a,b=training.build_models('prediction_ec')
     saved={'args': training_settings()}
     # With identical weights, both no-EC labels must use exactly the same inputs.

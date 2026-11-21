@@ -3,9 +3,13 @@ import numpy as np
 import pytest
 import torch
 from threadpoolctl import threadpool_limits
-from two_module_network._evaluation import rollout_matched, rollout
-from two_module_network.factorial.figure2c_e import restore, replay
-from two_module_network.factorial.figure3a_b import TRAINING
+from two_module_network._support._evaluation import rollout_matched
+from two_module_network._support._evaluation import rollout
+from two_module_network._support.factorial.figure2c_e import restore
+from two_module_network._support.factorial.figure2c_e import replay
+from two_module_network._paths import ROOT
+
+TRAINING = ROOT / "artifacts/two_module_factorial/training"
 
 
 @pytest.mark.requires_files("artifacts/two_module_factorial/training", "results_decorrelated_three_training")

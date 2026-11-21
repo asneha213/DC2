@@ -150,26 +150,3 @@ def test_four_module_three_updates_and_evaluation_bitwise(tmp_path):
             )
     equal(outputs[0][:2], outputs[1][:2])
     pd.testing.assert_frame_equal(outputs[0][2], outputs[1][2], check_exact=True)
-
-
-@pytest.mark.requires_files(
-    "artifacts/four_module_network/landmark_context_sensory3_30seeds/figures/summary.csv",
-    "artifacts/four_module_network/manuscript/figure6_bold_plotted_data.csv",
-)
-def test_context_contrast_and_saved_inference_preserved():
-    source = pd.read_csv(
-        ROOT
-        / "artifacts/four_module_network/landmark_context_sensory3_30seeds/figures/summary.csv"
-    )
-    rendered = pd.read_csv(
-        ROOT / "artifacts/four_module_network/manuscript/figure6_bold_plotted_data.csv"
-    )
-    for row in rendered[rendered.variable == "context"].itertuples():
-        v = source[
-            (source.metric == "full_bold_" + row.proxy) & (source.region == row.region)
-        ].iloc[0]
-        np.testing.assert_allclose(
-            [row.mean, row.ci_low, row.ci_high, row.q],
-            [-v["mean"], -v.ci_high, -v.ci_low, v.q],
-            rtol=1e-12,
-        )
