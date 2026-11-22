@@ -1,4 +1,4 @@
-# Experiments stay local; the repository contains source and manuscript assets.
+# Experiments stay local; the repository contains code and figure assets.
 /artifacts/
 /results*/
 /tmp/
@@ -29,7 +29,7 @@ dist/
 *.pt
 *.pth
 
-# Keep manuscript source and figures, not temporary TeX outputs/backups.
+# Ignore temporary TeX outputs and backups.
 *.aux
 *.log
 *.out
@@ -53,3 +53,6 @@ dist/
 
 # Local manuscript review snapshots (the current manuscript is template.pdf).
 /paper/brain-wide representations/manuscript_*.pdf
+
+# Manuscript source, bibliography, and PDFs stay local.
+/paper/

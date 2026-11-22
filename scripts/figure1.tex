@@ -1,0 +1,185 @@
+% Standalone Figure 1. Compile from the repository root:
+% pdflatex -output-directory=artifacts/figure1 scripts/figure1.tex
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{positioning,calc,arrows.meta,fit,backgrounds}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\fontsize{10.3}{11.8}\selectfont,x=1cm,y=1cm,>={Stealth[length=2.5mm]},
+ flow/.style={->,line width=1.534pt},
+ neuron/.style={circle,fill=white,line width=1.180pt,minimum size=.26cm,inner sep=0pt}]
+\path[use as bounding box] (-.85,-1.45) rectangle (16.65,13.15);
+\definecolor{pcblue}{RGB}{25,25,175}
+\definecolor{pcorange}{RGB}{211,107,0}
+
+\begin{scope}[xshift=4.1cm,yshift=8.1cm,xscale=1.5,yscale=.85]
+\definecolor{pcgray}{RGB}{99,112,125}
+\node[anchor=west,font=\sffamily\bfseries\fontsize{10.3}{11.8}\selectfont] at (0,5.45) {a\quad Distributed system};
+\draw[rounded corners=6pt,draw=pcgray!35,fill=pcgray!6,dashed] (0,1.0) rectangle (5.25,5.05);
+\begin{scope}[font=\sffamily\fontsize{9.2}{10.6}\selectfont,
+ mod/.style={rounded corners=3pt,draw=pcgray,fill=white,line width=0.944pt,
+ minimum width=1.05cm,minimum height=.52cm,text=pcgray},
+ edge/.style={-{Stealth[length=1.5mm]},draw=pcgray!85,line width=0.850pt},
+ unseen/.style={edge,densely dotted}]
+\node[mod] (a1) at (1.05,4.45) {Module};
+\node[mod] (a2) at (4.2,4.45) {Module};
+\node[mod,draw=pcblue,fill=pcblue!8,text=pcblue,font=\sffamily\bfseries\fontsize{9.2}{10.6}\selectfont] (mx) at (.65,3.35) {Module $X$};
+\node[mod,draw=pcorange,fill=pcorange!8,text=pcorange,font=\sffamily\bfseries\fontsize{9.2}{10.6}\selectfont] (my) at (4.6,3.35) {Module $Y$};
+\node[mod,draw=pcblue,fill=pcblue!8,text=pcblue,font=\sffamily\bfseries\fontsize{9.2}{10.6}\selectfont] (ss) at (.65,1.85) {Sensory};
+\node[mod,draw=pcorange,fill=pcorange!8,text=pcorange,font=\sffamily\bfseries\fontsize{9.2}{10.6}\selectfont] (mm) at (4.6,1.85) {Motor};
+\node[text=pcgray] (d1) at (2.62,4.45) {$\cdots$};
+\node[text=pcgray] (d2) at (.95,2.55) {$\cdots$};
+\node[text=pcgray] (d3) at (4.3,2.55) {$\cdots$};
+\foreach \a/\b in {ss/mx,mx/a1,a2/my,my/mm}{
+ \draw[edge] (\a) to[bend left=15] (\b);
+ \draw[edge] (\b) to[bend left=15] (\a);
+}
+\foreach \a/\b in {a1/d1,d1/a2,ss/d3,d2/mm}{
+ \draw[unseen] (\a) to[bend left=15] (\b);
+ \draw[unseen] (\b) to[bend left=15] (\a);
+}
+\end{scope}
+\foreach \xx/\yy in {.7/3.65,1.85/3.9,3.4/3.9,4.55/3.65}{
+ \draw[draw=pcgray,fill=white,line width=0.850pt] (\xx,\yy) ellipse [x radius=.087,y radius=.153];
+ \draw[draw=pcgray,line width=0.850pt] (\xx,\yy+.08) -- (\xx,\yy) -- (\xx+.065,\yy-.04);
+}
+\draw[rounded corners=3pt,draw=violet!65!black,line width=1.180pt] (-.05,2.93) rectangle (5.3,3.77);
+\draw[-{Stealth[length=1.7mm]},pcblue,line width=1.180pt] ([yshift=4pt]mx.east) -- ([yshift=4pt]my.west);
+\draw[-{Stealth[length=1.7mm]},pcorange,line width=1.180pt] ([yshift=-4pt]my.west) -- ([yshift=-4pt]mx.east);
+\foreach \xx/\yy/\col in {3.3/3.52/pcblue,1.95/3.18/pcorange}{
+ \draw[draw=\col,fill=white,line width=0.850pt] (\xx,\yy) ellipse [x radius=.08,y radius=.141];
+ \draw[draw=\col,line width=0.850pt] (\xx,\yy+.07) -- (\xx,\yy) -- (\xx+.06,\yy-.04);
+}
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=violet!65!black,fill=white,inner sep=1pt] at (2.62,2.72) {Pair expanded in b};
+\draw[flow,pcorange,rounded corners=4pt] (4.6,1.58) -- (4.6,-.65) -- (3.95,-.65);
+\draw[flow,pcblue,rounded corners=4pt] (1.3,-.65) -- (.65,-.65) -- (.65,1.58);
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcblue,align=center,fill=white,inner sep=1pt] at (.65,.45) {Sensory inputs\\Delay $\tau_s$};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcorange,align=center,fill=white,inner sep=1pt] at (4.6,.45) {Motor commands\\Delay $\tau_a$};
+\foreach \xx/\col in {.65/pcblue,4.6/pcorange}{
+ \draw[draw=\col,fill=white,line width=0.850pt] (\xx,-.12) ellipse [x radius=.087,y radius=.153];
+ \draw[draw=\col,line width=0.850pt] (\xx,-.04) -- (\xx,-.12) -- (\xx+.06,-.16);
+}
+\draw[rounded corners=4pt,draw=pcgray,fill=pcgray!8,line width=1.062pt] (1.3,-1.05) rectangle (3.95,.15);
+\node[font=\sffamily\bfseries\fontsize{9.2}{10.6}\selectfont,text=pcgray] at (2.62,-.08) {Environment};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcgray,align=center] at (2.85,-.63) {Environmental\\delay $\tau_e$};
+\draw[draw=pcgray,fill=white,line width=0.850pt] (1.65,-.63) ellipse [x radius=.093,y radius=.165];
+\draw[draw=pcgray,line width=0.850pt] (1.65,-.54) -- (1.65,-.63) -- (1.72,-.67);
+\end{scope}
+
+% Expansion callout from the selected pair above to its detailed view below.
+\draw[draw=violet!65!black,dashed,line width=0.944pt,rounded corners=3pt]
+ (4.025,10.59) -- (3.5,10.59) -- (-.60,7.05);
+\draw[draw=violet!65!black,dashed,line width=0.944pt,rounded corners=3pt]
+ (12.05,10.59) -- (12.6,10.59) -- (16.3,7.05);
+\draw[draw=violet!65!black,dashed,line width=0.944pt,rounded corners=5pt]
+ (-.60,-1.3) rectangle (16.3,7.05);
+\begin{scope}
+\node[anchor=west,font=\sffamily\bfseries\fontsize{10.3}{11.8}\selectfont] at (-.45,6.65)
+ {b\quad Time-aligned distributed synthesis (TADS)};
+% Mirrored recurrent predictive modules.
+\foreach \xx/\col/\ny/\py in {0/pcblue/4.02/1.45,12/pcorange/1.27/4.2}{
+ \draw[rounded corners=6pt,draw=\col,fill=\col!8,line width=1.534pt]
+   (\xx,0) rectangle (\xx+4,5.4);
+ \begin{scope}[shift={(\xx,\ny)}]
+ \foreach \name/\x/\y in {a/0.75/0.18,b/2/0.60,c/3.25/0.18,d/0.75/-0.65,e/2/-0.96,f/3.25/-0.65}
+  \node[neuron,draw=\col] (\name) at (\x,\y) {};
+ \foreach \u/\v in {a/b,b/c,a/d,b/e,c/f,d/e,e/f,a/e,d/b,b/f,e/c}
+  \draw[->,draw=\col!50,line width=0.850pt] (\u) -- (\v);
+ \draw[flow,draw=\col,rounded corners=5pt] (3.25,.4) -- (3.25,.92) -- (.75,.92) -- (.75,.4);
+ \end{scope}
+ % Solid history continues into a dashed future trajectory; no labels.
+ \begin{scope}[shift={(\xx,\py)}]
+ \draw[rounded corners=3pt,draw=\col!30,fill=white,line width=0.850pt] (.42,-.57) rectangle (3.58,.63);
+ \draw[draw=black!80,line width=0.944pt] (1.65,-.44) -- (1.65,.50);
+ \draw[draw=black!20,densely dotted,line width=0.850pt] (2.68,-.44) -- (2.68,.50);
+ \draw[-{Stealth[length=1.5mm]},draw=black!80,line width=0.944pt] (1.65,-.39) -- (2.68,-.39);
+ \draw[draw=\col,line width=1.652pt] (.67,-.17) -- (1.15,.1) -- (1.65,-.04);
+ \draw[draw=\col,line width=1.652pt,dashed] (1.65,-.04) -- (2.15,.29) -- (2.68,.12) -- (3.26,.39);
+ \foreach \x/\y in {.67/-.17,1.15/.1,1.65/-.04} \fill[\col] (\x,\y) circle (2pt);
+ \foreach \x/\y in {2.15/.29,2.68/.12,3.26/.39} \draw[draw=\col,fill=white,line width=1.062pt] (\x,\y) circle (2pt);
+ \draw[draw=black!75,fill=white,line width=0.944pt] (1.65,-.04) circle (3.6pt);
+ \fill[black!80] (1.65,-.04) circle (2pt);
+ \end{scope}
+}
+% Internal prediction readouts and incoming communication integrate at networks.
+\draw[flow,pcblue] (2,2.81) -- (2,2.15);
+\draw[flow,pcorange] (14,2.05) -- (14,3.5);
+% Opposing, sender-colored pathways, each with compression and finite transit.
+\foreach \yy/\col/\flip in {1.45/pcblue/1,4.2/pcorange/-1}{
+ \begin{scope}[shift={(8,\yy)},xscale=\flip]
+  \draw[flow,draw=\col] (-4,0) -- (-2.75,0);
+  \draw[draw=\col,fill=\col!10,line width=1.180pt]
+   (-2.75,-.54) -- (-1.55,-.15) -- (-1.05,-.15) -- (-1.05,.15) -- (-1.55,.15) -- (-2.75,.54) -- cycle;
+  % Multiple dimensions converge into a compact message.
+  \foreach \y in {-.30,0,.30}{
+   \draw[draw=\col!50,line width=0.850pt] (-2.56,\y) -- (-1.45,0);
+   \fill[\col] (-2.56,\y) circle (1.4pt);
+  }
+  \ifnum\flip=1
+   \draw[draw=\col,line width=1.534pt] (-1.05,0) -- (2.15,0);
+  \else
+   \draw[draw=\col,line width=1.534pt] (-1.05,0) -- (2.22,0);
+  \fi
+  \foreach \x in {-.65,-.35,-.05} \fill[\col] (\x,0) circle (1.5pt);
+  % Clock glyph stands for communication delay.
+  \draw[draw=\col,fill=white,line width=1.180pt] (1.05,0) circle (.38);
+  \draw[draw=\col,line width=1.180pt,line cap=round] (1.05,.24) -- (1.05,0) -- (1.23,-.11);
+  \fill[\col] (1.05,0) circle (1pt);
+ \end{scope}
+}
+% Matching received forecasts, after each clock and before the receiver.
+% Preserve the left-to-right time axis in both directions of communication.
+\foreach \xx/\yy/\col in {9.59/1.45/pcblue,4.34/4.2/pcorange}{
+ \begin{scope}[shift={(\xx,\yy)},xscale=.5,yscale=.85]
+ \draw[rounded corners=3pt,draw=\col!30,fill=white,line width=0.850pt] (.42,-.57) rectangle (3.58,.63);
+ \draw[draw=black!20,densely dotted,line width=0.850pt] (1.65,-.44) -- (1.65,.50);
+ \draw[draw=black!80,line width=0.944pt] (2.68,-.44) -- (2.68,.50);
+ \draw[-{Stealth[length=1.5mm]},draw=black!80,line width=0.944pt] (1.65,-.39) -- (2.68,-.39);
+ \draw[draw=\col,line width=1.298pt] (.67,-.17) -- (1.15,.1) -- (1.65,-.04);
+ \draw[draw=\col,line width=1.298pt,dashed] (1.65,-.04) -- (2.15,.29) -- (2.68,.12) -- (3.26,.39);
+ \foreach \x/\y in {.67/-.17,1.15/.1,1.65/-.04} \fill[\col] (\x,\y) circle (1.8pt);
+ \foreach \x/\y in {2.15/.29,2.68/.12,3.26/.39} \draw[draw=\col,fill=white,line width=0.944pt] (\x,\y) circle (1.8pt);
+ % The world has advanced to a state forecast by the sender.
+ \draw[draw=black!75,fill=white,line width=0.944pt] (2.68,.12) ellipse [x radius=5.4pt,y radius=3.2pt];
+ \fill[black!80] (2.68,.12) ellipse [x radius=2.8pt,y radius=1.65pt];
+ \end{scope}
+}
+% Route each forecast to the outgoing pathway and each incoming message to a recurrent node.
+\draw[draw=pcblue,line width=1.534pt] (3.58,1.45) -- (4,1.45);
+\draw[draw=pcorange,line width=1.534pt] (12.42,4.2) -- (12,4.2);
+% Align module B recurrent network with the incoming horizontal pathway.
+\draw[flow,pcblue] (11.38,1.45) -- (12.60,1.45);
+\draw[flow,pcorange] (4.55,4.2) -- (3.40,4.2);
+
+% Labels follow the colored sans-serif style of Figure 2a--b.
+\node[font=\sffamily\bfseries\fontsize{10.3}{11.8}\selectfont,text=pcblue,align=center] at (2,5.98) {Module $X$\\Predicts future $x$};
+\node[font=\sffamily\bfseries\fontsize{10.3}{11.8}\selectfont,text=pcorange,align=center] at (14,5.98) {Module $Y$\\Predicts future $y$};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcblue,fill=pcblue!8,inner sep=2pt] at (2,4.94) {Recurrent state};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcorange,fill=pcorange!8,inner sep=2pt] at (14,2.19) {Recurrent state};
+\node[font=\sffamily\bfseries\fontsize{9.2}{10.6}\selectfont,text=pcblue] at (2,.58) {Forecast};
+\node[font=\sffamily\bfseries\fontsize{9.2}{10.6}\selectfont,text=pcorange] at (14,5.12) {Forecast};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcblue,align=center] at (6.1,.38) {Optional\\compression};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcorange,align=center] at (9.9,5.27) {Optional\\compression};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcblue,align=center] at (9.2,2.48) {Delay $\tau_{xy}$};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcorange,align=center] at (6.95,3.18) {Delay $\tau_{yx}$};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcblue,align=center] at (10.59,.38) {Received\\at $t+\tau_{xy}$};
+\node[font=\sffamily\fontsize{9.2}{10.6}\selectfont,text=pcorange,align=center] at (5.34,5.27) {Received\\at $t+\tau_{yx}$};
+% A compact key explains time alignment without crowding the traces.
+\draw[black!15,line width=0.850pt] (0,-.3) -- (16,-.3);
+\draw[black!65,line width=1.298pt] (.1,-.82) -- (.8,-.82);
+\fill[black!65] (.45,-.82) circle (2pt);
+\node[anchor=west,font=\sffamily\fontsize{9.2}{10.6}\selectfont] at (.95,-.82) {Past};
+\draw[black!65,line width=1.298pt,dashed] (3.35,-.82) -- (4.05,-.82);
+\draw[black!65,fill=white,line width=1.062pt] (3.7,-.82) circle (2pt);
+\node[anchor=west,font=\sffamily\fontsize{9.2}{10.6}\selectfont] at (4.2,-.82) {Forecast};
+\draw[black!65,line width=0.944pt] (7.4,-1.05) -- (7.4,-.59);
+\draw[black!75,fill=white,line width=0.944pt] (7.4,-.82) circle (3.6pt);
+\fill[black!80] (7.4,-.82) circle (2pt);
+\node[anchor=west,font=\sffamily\fontsize{9.2}{10.6}\selectfont] at (7.75,-.82) {Current state};
+\draw[-{Stealth[length=1.8mm]},black!65,line width=0.944pt] (12,-.82) -- (12.75,-.82);
+\node[anchor=west,font=\sffamily\fontsize{9.2}{10.6}\selectfont] at (12.9,-.82) {Delay $\tau$};
+
+
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -33,9 +33,9 @@ for r,t,x,y,c in [
  ((699,243,830,259),'Action and value heads',763,255,orange),
  ]:heading(r,t,x,y,c)
 heading((29,417,210,445),'Track a non-stationary target',120.5,440)
-heading((260,445,420,463),'Held-out performance',331,440)
+heading((260,445,420,463),'Model held-out\nperformance',331,435)
 heading((480,433,690,447),'Model tracking',580,440)
-heading((748,444,864,464),'Acute EC removal',795,440)
+heading((748,444,864,464),'Efference copy\nablations',795,435)
 # Original label geometry locates the glyph outlines in the enlarged figure.
 ref=pymupdf.open(OUT/'figure2_before_enlargement.pdf')[0]
 keys=['Inverse (target preview)','Prediction + EC','Prediction, no EC','Reconstruction + EC','Reconstruction, no EC','Raw delayed state (2D)','Zero-command controller']
@@ -64,10 +64,10 @@ for rect in [(545,63,567,74),(550,86,567,96),(554,131,567,151)]:
 p.apply_redactions(images=0,graphics=1)
 p.draw_rect(pymupdf.Rect(49,443,60,448),color=None,fill=(1,1,1))
 p.insert_font(fontname='uniformheading',fontfile=fontfile)
-primary=['Delayed sensorimotor loop','Sensory module:','Motor module:','Track a','Held-out','Model tracking','Acute EC']
+primary=['Delayed sensorimotor loop','Sensory module:','Motor module:','Track a','Model held-out','Model tracking','Efference copy']
 for text,x,y,color,center in labels:
  size=11.55 if any(text.startswith(t) for t in primary) else 10.5
- if text.startswith(('Delayed sensorimotor loop','Track a','Held-out','Model tracking','Acute EC')):size=12.7
+ if text.startswith(('Delayed sensorimotor loop','Track a','Model held-out','Model tracking','Efference copy')):size=12.7
  for line in text.split('\n'):
   xx=x-font.text_length(line,fontsize=size)/2 if center else x
   p.insert_text((xx,y),line,fontname='uniformheading',fontsize=size,color=color)

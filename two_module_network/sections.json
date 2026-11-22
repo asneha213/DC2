@@ -28,8 +28,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/methods/m01_figure_2c_task_and_environment_dynamics.py",
-    "module": "two_module_network.methods.m01_figure_2c_task_and_environment_dynamics"
+    "script": "two_module_network/methods/figure_2c_task_and_environment_dynamics.py",
+    "module": "two_module_network.methods.figure_2c_task_and_environment_dynamics"
   },
   {
     "package": "two_module_network",
@@ -54,8 +54,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/methods/m02_figure_2b_sensory_module_predictive_objective_and_communication.py",
-    "module": "two_module_network.methods.m02_figure_2b_sensory_module_predictive_objective_and_communication"
+    "script": "two_module_network/methods/figure_2b_sensory_module_predictive_objective_and_communication.py",
+    "module": "two_module_network.methods.figure_2b_sensory_module_predictive_objective_and_communication"
   },
   {
     "package": "two_module_network",
@@ -80,8 +80,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/methods/m03_figure_2b_motor_module_action_generation_and_reinforcement_learning.py",
-    "module": "two_module_network.methods.m03_figure_2b_motor_module_action_generation_and_reinforcement_learning"
+    "script": "two_module_network/methods/figure_2b_motor_module_action_generation_and_reinforcement_learning.py",
+    "module": "two_module_network.methods.figure_2b_motor_module_action_generation_and_reinforcement_learning"
   },
   {
     "package": "two_module_network",
@@ -106,8 +106,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/methods/m04_figure_2_delayed_sensorimotor_loop_training_procedure.py",
-    "module": "two_module_network.methods.m04_figure_2_delayed_sensorimotor_loop_training_procedure"
+    "script": "two_module_network/methods/figure_2_delayed_sensorimotor_loop_training_procedure.py",
+    "module": "two_module_network.methods.figure_2_delayed_sensorimotor_loop_training_procedure"
   },
   {
     "package": "two_module_network",
@@ -136,8 +136,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/methods/m05_figure_2d_e_comparison_with_theoretical_controls.py",
-    "module": "two_module_network.methods.m05_figure_2d_e_comparison_with_theoretical_controls"
+    "script": "two_module_network/methods/figure_2d_e_comparison_with_theoretical_controls.py",
+    "module": "two_module_network.methods.figure_2d_e_comparison_with_theoretical_controls"
   },
   {
     "package": "two_module_network",
@@ -158,8 +158,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/methods/m06_figure_2f_test_time_efference_copy_ablation.py",
-    "module": "two_module_network.methods.m06_figure_2f_test_time_efference_copy_ablation"
+    "script": "two_module_network/methods/figure_2f_test_time_efference_copy_ablation.py",
+    "module": "two_module_network.methods.figure_2f_test_time_efference_copy_ablation"
   },
   {
     "package": "two_module_network",
@@ -187,8 +187,8 @@
       }
     },
     "note": "The shared fit also produces the input-history baselines for Figure 3b.",
-    "script": "two_module_network/methods/m07_figure_3a_population_decoding_analysis.py",
-    "module": "two_module_network.methods.m07_figure_3a_population_decoding_analysis"
+    "script": "two_module_network/methods/figure_3a_population_decoding_analysis.py",
+    "module": "two_module_network.methods.figure_3a_population_decoding_analysis"
   },
   {
     "package": "two_module_network",
@@ -216,8 +216,8 @@
       }
     },
     "note": "Uses the published 21-step sensory/EC baseline, not the separate historical full-history experiment.",
-    "script": "two_module_network/methods/m08_figure_3b_input_history_decoding_baselines.py",
-    "module": "two_module_network.methods.m08_figure_3b_input_history_decoding_baselines"
+    "script": "two_module_network/methods/figure_3b_input_history_decoding_baselines.py",
+    "module": "two_module_network.methods.figure_3b_input_history_decoding_baselines"
   },
   {
     "package": "two_module_network",
@@ -245,8 +245,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/methods/m09_figure_3c_g_empirical_signatures_of_tads.py",
-    "module": "two_module_network.methods.m09_figure_3c_g_empirical_signatures_of_tads"
+    "script": "two_module_network/methods/figure_3c_g_empirical_signatures_of_tads.py",
+    "module": "two_module_network.methods.figure_3c_g_empirical_signatures_of_tads"
   },
   {
     "package": "two_module_network",
@@ -273,8 +273,8 @@
       }
     },
     "note": "The task smoke check validates execution of the selected environment; the historical parameter-selection sweep is documented in the manuscript, but its original sweep runner is not present in this checkout.",
-    "script": "two_module_network/appendix/a01_figure_2c_task_development_and_independent_validation.py",
-    "module": "two_module_network.appendix.a01_figure_2c_task_development_and_independent_validation"
+    "script": "two_module_network/appendix/figure_2c_task_development_and_independent_validation.py",
+    "module": "two_module_network.appendix.figure_2c_task_development_and_independent_validation"
   },
   {
     "package": "two_module_network",
@@ -294,8 +294,8 @@
     ],
     "actions": {},
     "note": "",
-    "script": "two_module_network/appendix/a02_figure_2b_sensory_architecture_and_learning.py",
-    "module": "two_module_network.appendix.a02_figure_2b_sensory_architecture_and_learning"
+    "script": "two_module_network/appendix/figure_2b_sensory_architecture_and_learning.py",
+    "module": "two_module_network.appendix.figure_2b_sensory_architecture_and_learning"
   },
   {
     "package": "two_module_network",
@@ -315,8 +315,8 @@
     ],
     "actions": {},
     "note": "",
-    "script": "two_module_network/appendix/a03_figure_2b_motor_architecture_and_learning.py",
-    "module": "two_module_network.appendix.a03_figure_2b_motor_architecture_and_learning"
+    "script": "two_module_network/appendix/figure_2b_motor_architecture_and_learning.py",
+    "module": "two_module_network.appendix.figure_2b_motor_architecture_and_learning"
   },
   {
     "package": "two_module_network",
@@ -347,8 +347,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/appendix/a04_figure_2_training_validation_and_learning_curves.py",
-    "module": "two_module_network.appendix.a04_figure_2_training_validation_and_learning_curves"
+    "script": "two_module_network/appendix/figure_2_training_validation_and_learning_curves.py",
+    "module": "two_module_network.appendix.figure_2_training_validation_and_learning_curves"
   },
   {
     "package": "two_module_network",
@@ -369,8 +369,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/appendix/a05_figure_2_optimization_and_training_schedule.py",
-    "module": "two_module_network.appendix.a05_figure_2_optimization_and_training_schedule"
+    "script": "two_module_network/appendix/figure_2_optimization_and_training_schedule.py",
+    "module": "two_module_network.appendix.figure_2_optimization_and_training_schedule"
   },
   {
     "package": "two_module_network",
@@ -395,8 +395,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/appendix/a06_figure_2_validation_checkpoint_selection_and_reuse.py",
-    "module": "two_module_network.appendix.a06_figure_2_validation_checkpoint_selection_and_reuse"
+    "script": "two_module_network/appendix/figure_2_validation_checkpoint_selection_and_reuse.py",
+    "module": "two_module_network.appendix.figure_2_validation_checkpoint_selection_and_reuse"
   },
   {
     "package": "two_module_network",
@@ -417,8 +417,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/appendix/a07_figure_2_extended_training_and_complete_cohort.py",
-    "module": "two_module_network.appendix.a07_figure_2_extended_training_and_complete_cohort"
+    "script": "two_module_network/appendix/figure_2_extended_training_and_complete_cohort.py",
+    "module": "two_module_network.appendix.figure_2_extended_training_and_complete_cohort"
   },
   {
     "package": "two_module_network",
@@ -441,8 +441,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/appendix/a08_figure_2_training_duration_and_learning_curves.py",
-    "module": "two_module_network.appendix.a08_figure_2_training_duration_and_learning_curves"
+    "script": "two_module_network/appendix/figure_2_training_duration_and_learning_curves.py",
+    "module": "two_module_network.appendix.figure_2_training_duration_and_learning_curves"
   },
   {
     "package": "two_module_network",
@@ -467,8 +467,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/appendix/a09_figure_2d_e_matched_comparison_conditions.py",
-    "module": "two_module_network.appendix.a09_figure_2d_e_matched_comparison_conditions"
+    "script": "two_module_network/appendix/figure_2d_e_matched_comparison_conditions.py",
+    "module": "two_module_network.appendix.figure_2d_e_matched_comparison_conditions"
   },
   {
     "package": "two_module_network",
@@ -497,8 +497,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/appendix/a10_figure_2d_f_held_out_evaluation_and_paired_trajectories.py",
-    "module": "two_module_network.appendix.a10_figure_2d_f_held_out_evaluation_and_paired_trajectories"
+    "script": "two_module_network/appendix/figure_2d_f_held_out_evaluation_and_paired_trajectories.py",
+    "module": "two_module_network.appendix.figure_2d_f_held_out_evaluation_and_paired_trajectories"
   },
   {
     "package": "two_module_network",
@@ -526,7 +526,7 @@
       }
     },
     "note": "Runs the same trained-cohort intervention pipeline as Methods Figure 3c\u2013g, including shuffling.",
-    "script": "two_module_network/appendix/a11_figure_3g_closed_loop_sensory_message_shuffling.py",
-    "module": "two_module_network.appendix.a11_figure_3g_closed_loop_sensory_message_shuffling"
+    "script": "two_module_network/appendix/figure_3g_closed_loop_sensory_message_shuffling.py",
+    "module": "two_module_network.appendix.figure_3g_closed_loop_sensory_message_shuffling"
   }
 ]

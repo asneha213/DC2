@@ -345,13 +345,28 @@ def figure5(out, sources):
             text.set_fontsize(text.get_fontsize() * 1.25)
     for ax in fig.axes:
         if ax.get_title():
-            ax.title.set_fontsize(ax.title.get_fontsize()*1.1)
+            ax.title.set_fontsize(20)
             ax.title.set_fontweight('bold')
     save(fig, out, "figure5_model_panels")
     with (
         pymupdf.open(out / "figure5_model_panels.pdf") as doc,
         pymupdf.open(sources.use(ASSETS / "figure5_experimental.pdf")) as experiment,
     ):
+        # Keep unit-selection counts subordinate to the module names in panel c.
+        from matplotlib.font_manager import FontProperties, findfont
+        count_font_path = findfont(FontProperties(family="DejaVu Sans", weight="bold"))
+        count_font = pymupdf.Font(fontfile=count_font_path)
+        counts = [span for block in doc[0].get_text("dict")["blocks"]
+                  for line in block.get("lines", []) for span in line["spans"]
+                  if span["text"].endswith(" selected")]
+        for span in counts:
+            doc[0].add_redact_annot(span["bbox"], fill=False)
+        doc[0].apply_redactions(images=0, graphics=0)
+        for span in counts:
+            cx = (span["bbox"][0] + span["bbox"][2]) / 2
+            x = cx - count_font.text_length(span["text"], fontsize=16) / 2
+            doc[0].insert_text((x, span["origin"][1]), span["text"],
+                               fontname="selectioncount", fontfile=count_font_path, fontsize=16)
         # Enlarge only the comparison panel's editable labels; retain published images.
         ep = experiment[0]
         spans = [span for block in ep.get_text("dict")["blocks"]
@@ -364,13 +379,12 @@ def figure5(out, sources):
             label = span["text"]
             cx = (span["bbox"][0] + span["bbox"][2]) / 2
             if label.startswith("Experimental data:"):
-                lines = ["Experimental data: van Beest et al. (2026), Figure 1j, i, n, l.",
-                         "Published normalized spatial tuning; A/B labels mark landmarks."]
-                size, y = 15, 268
+                lines = ["Experimental data: van Beest et al. (2026), Figure 1j, i, n, l."]
+                size, y = 19.8, 17
             elif label.startswith("Hippocampal"):
-                lines, size, y = ["Hippocampal formation", "(paper)"], 19.8, 26
+                lines, size, y = ["Hippocampal formation"], 20, 46
             else:
-                lines, size, y = [label], 19.8, 26
+                lines, size, y = [label.replace(" (paper)", "")], 20, 46
             for line in lines:
                 x = cx - pymupdf.get_text_length(line, fontname="hebo" if size>20 else "helv", fontsize=size) / 2
                 ep.insert_text((x, y), line, fontname="hebo" if size>20 else "helv", fontsize=size)

@@ -22,8 +22,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/methods/m01_figure_4a_reward_guided_navigation.py",
-    "module": "four_module_network.methods.m01_figure_4a_reward_guided_navigation"
+    "script": "four_module_network/methods/figure_4a_reward_guided_navigation.py",
+    "module": "four_module_network.methods.figure_4a_reward_guided_navigation"
   },
   {
     "package": "four_module_network",
@@ -56,8 +56,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/methods/m02_figure_4a_four_module_network_description.py",
-    "module": "four_module_network.methods.m02_figure_4a_four_module_network_description"
+    "script": "four_module_network/methods/figure_4a_four_module_network_description.py",
+    "module": "four_module_network.methods.figure_4a_four_module_network_description"
   },
   {
     "package": "four_module_network",
@@ -86,8 +86,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/methods/m03_figure_4b_visual_module_vis.py",
-    "module": "four_module_network.methods.m03_figure_4b_visual_module_vis"
+    "script": "four_module_network/methods/figure_4b_visual_module_vis.py",
+    "module": "four_module_network.methods.figure_4b_visual_module_vis"
   },
   {
     "package": "four_module_network",
@@ -116,8 +116,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/methods/m04_figure_4b_hippocampal_module_hpc.py",
-    "module": "four_module_network.methods.m04_figure_4b_hippocampal_module_hpc"
+    "script": "four_module_network/methods/figure_4b_hippocampal_module_hpc.py",
+    "module": "four_module_network.methods.figure_4b_hippocampal_module_hpc"
   },
   {
     "package": "four_module_network",
@@ -150,8 +150,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/methods/m05_figure_4b_basal_ganglia_module_bg.py",
-    "module": "four_module_network.methods.m05_figure_4b_basal_ganglia_module_bg"
+    "script": "four_module_network/methods/figure_4b_basal_ganglia_module_bg.py",
+    "module": "four_module_network.methods.figure_4b_basal_ganglia_module_bg"
   },
   {
     "package": "four_module_network",
@@ -184,8 +184,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/methods/m06_figure_4b_motor_module_motor.py",
-    "module": "four_module_network.methods.m06_figure_4b_motor_module_motor"
+    "script": "four_module_network/methods/figure_4b_motor_module_motor.py",
+    "module": "four_module_network.methods.figure_4b_motor_module_motor"
   },
   {
     "package": "four_module_network",
@@ -216,8 +216,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/methods/m07_figure_5a_spatial_tuning_analysis.py",
-    "module": "four_module_network.methods.m07_figure_5a_spatial_tuning_analysis"
+    "script": "four_module_network/methods/figure_5a_spatial_tuning_analysis.py",
+    "module": "four_module_network.methods.figure_5a_spatial_tuning_analysis"
   },
   {
     "package": "four_module_network",
@@ -238,8 +238,8 @@
       }
     },
     "note": "The cohort runner shares evaluation data and computes encoding and population-decoding summaries together.",
-    "script": "four_module_network/methods/m08_figure_5c_d_time_varying_encoding_of_task_variables_and_selectivity_analysis.py",
-    "module": "four_module_network.methods.m08_figure_5c_d_time_varying_encoding_of_task_variables_and_selectivity_analysis"
+    "script": "four_module_network/methods/figure_5c_d_time_varying_encoding_of_task_variables_and_selectivity_analysis.py",
+    "module": "four_module_network.methods.figure_5c_d_time_varying_encoding_of_task_variables_and_selectivity_analysis"
   },
   {
     "package": "four_module_network",
@@ -272,8 +272,8 @@
       }
     },
     "note": "The cohort runner shares evaluation data and computes encoding and population-decoding summaries together.",
-    "script": "four_module_network/methods/m09_figure_5e_f_population_decoding_of_navigation_variables_and_reward_outcome.py",
-    "module": "four_module_network.methods.m09_figure_5e_f_population_decoding_of_navigation_variables_and_reward_outcome"
+    "script": "four_module_network/methods/figure_5e_f_population_decoding_of_navigation_variables_and_reward_outcome.py",
+    "module": "four_module_network.methods.figure_5e_f_population_decoding_of_navigation_variables_and_reward_outcome"
   },
   {
     "package": "four_module_network",
@@ -308,8 +308,8 @@
       }
     },
     "note": "Autonomous intact/silenced runs, separate decoder fits, and BH FDR over all 196 comparisons. No matched trajectory replay.",
-    "script": "four_module_network/methods/m10_figure_6a_population_decoding_after_selective_communication_perturbations.py",
-    "module": "four_module_network.methods.m10_figure_6a_population_decoding_after_selective_communication_perturbations"
+    "script": "four_module_network/methods/figure_6a_population_decoding_after_selective_communication_perturbations.py",
+    "module": "four_module_network.methods.figure_6a_population_decoding_after_selective_communication_perturbations"
   },
   {
     "package": "four_module_network",
@@ -356,8 +356,8 @@
       }
     },
     "note": "This section displays the activity proxy. Fits and permutations compute both proxies jointly to preserve the published correction families and matched noise.",
-    "script": "four_module_network/methods/m11_figure_6b_bold_generated_from_activity_magnitude.py",
-    "module": "four_module_network.methods.m11_figure_6b_bold_generated_from_activity_magnitude"
+    "script": "four_module_network/methods/figure_6b_bold_generated_from_activity_magnitude.py",
+    "module": "four_module_network.methods.figure_6b_bold_generated_from_activity_magnitude"
   },
   {
     "package": "four_module_network",
@@ -404,8 +404,8 @@
       }
     },
     "note": "This section displays the updating proxy. Fits and permutations compute both proxies jointly to preserve the published correction families and matched noise.",
-    "script": "four_module_network/methods/m12_figure_6c_bold_generated_from_hidden_state_updating.py",
-    "module": "four_module_network.methods.m12_figure_6c_bold_generated_from_hidden_state_updating"
+    "script": "four_module_network/methods/figure_6c_bold_generated_from_hidden_state_updating.py",
+    "module": "four_module_network.methods.figure_6c_bold_generated_from_hidden_state_updating"
   },
   {
     "package": "four_module_network",
@@ -426,8 +426,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/appendix/a01_figure_4b_visual_architecture_and_learning.py",
-    "module": "four_module_network.appendix.a01_figure_4b_visual_architecture_and_learning"
+    "script": "four_module_network/appendix/figure_4b_visual_architecture_and_learning.py",
+    "module": "four_module_network.appendix.figure_4b_visual_architecture_and_learning"
   },
   {
     "package": "four_module_network",
@@ -448,8 +448,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/appendix/a02_figure_4b_hippocampal_architecture_and_learning.py",
-    "module": "four_module_network.appendix.a02_figure_4b_hippocampal_architecture_and_learning"
+    "script": "four_module_network/appendix/figure_4b_hippocampal_architecture_and_learning.py",
+    "module": "four_module_network.appendix.figure_4b_hippocampal_architecture_and_learning"
   },
   {
     "package": "four_module_network",
@@ -470,8 +470,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/appendix/a03_figure_4b_basal_ganglia_architecture_and_learning.py",
-    "module": "four_module_network.appendix.a03_figure_4b_basal_ganglia_architecture_and_learning"
+    "script": "four_module_network/appendix/figure_4b_basal_ganglia_architecture_and_learning.py",
+    "module": "four_module_network.appendix.figure_4b_basal_ganglia_architecture_and_learning"
   },
   {
     "package": "four_module_network",
@@ -492,8 +492,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/appendix/a04_figure_4b_motor_architecture_and_learning.py",
-    "module": "four_module_network.appendix.a04_figure_4b_motor_architecture_and_learning"
+    "script": "four_module_network/appendix/figure_4b_motor_architecture_and_learning.py",
+    "module": "four_module_network.appendix.figure_4b_motor_architecture_and_learning"
   },
   {
     "package": "four_module_network",
@@ -519,8 +519,8 @@
       }
     },
     "note": "",
-    "script": "four_module_network/appendix/a05_figure_6b_c_paired_module_comparisons.py",
-    "module": "four_module_network.appendix.a05_figure_6b_c_paired_module_comparisons"
+    "script": "four_module_network/appendix/figure_6b_c_paired_module_comparisons.py",
+    "module": "four_module_network.appendix.figure_6b_c_paired_module_comparisons"
   },
   {
     "package": "four_module_network",
@@ -550,7 +550,7 @@
       }
     },
     "note": "Retained in the manuscript source under an inactive additional-analyses block; not displayed in the current PDF.",
-    "script": "four_module_network/appendix/a06_figure_6b_c_time_conversion_and_noise_sensitivity.py",
-    "module": "four_module_network.appendix.a06_figure_6b_c_time_conversion_and_noise_sensitivity"
+    "script": "four_module_network/appendix/figure_6b_c_time_conversion_and_noise_sensitivity.py",
+    "module": "four_module_network.appendix.figure_6b_c_time_conversion_and_noise_sensitivity"
   }
 ]
