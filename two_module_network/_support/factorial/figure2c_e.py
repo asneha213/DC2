@@ -1,7 +1,7 @@
 """Evaluate matched 2×2 controls plus the raw reference; render Figure 2c–e.
 
 c: tracking task; d: held-out MAE; e: all ten seeds on one shared episode.
-No manuscript source, figure, or legacy result is modified. Statistical
+Statistical
 replicates are trained seeds, not the 1,536 evaluation episodes per model.
 """
 

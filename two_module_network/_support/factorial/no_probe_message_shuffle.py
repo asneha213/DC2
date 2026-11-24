@@ -4,7 +4,7 @@ Run: python -m two_module_network._support.factorial.no_probe_message_shuffle
 Frozen predictive+EC checkpoints; matched no-probe recipients and intact donors.
 The motor receives another episode's time-corresponding message for 1/5/10/20
 steps beginning at t=60. Partial and full message interventions are compared.
-No manuscript, original data, or model parameters are changed.
+Model parameters remain fixed during evaluation.
 """
 
 from collections import deque

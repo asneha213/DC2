@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Four-module variant with HPC learning exclusively from delivered module messages.
 
-Based on predictive_context_multitimescale_sensory_successor_joint.py.
 HPC receives delayed MOTOR commands and VIS packets (learned context plus a
 fixed sensory encoding). Its successor targets use future received VIS sensory
 features on the receiver clock, detached from gradients. No raw observation,
@@ -100,14 +99,7 @@ class Config:
     # Reward is a one-shot event encountered during traversal, not an absorbing goal.
     # The animal should slow while crossing the reward site, then continue to 100 cm.
     #
-    # FIX: the old split (cross_bonus=1.50 guaranteed regardless of speed,
-    # slow_bonus=0.75 conditional) meant the agent could bank 67% of the total
-    # crossing reward just by blowing through at full speed, and reward_slow_speed
-    # was so narrow (0.32) that at the policy's actual operating speeds (~0.8-1.2)
-    # slow_quality was numerically ~0 -- i.e. no usable gradient toward slowing
-    # down existed anywhere near the speeds the policy was actually sampling.
-    # Now: most of the crossing reward is conditional on being slow, and the
-    # Gaussian is wide enough to have real gradient in the 0.3-1.2 range.
+    # Crossing reward combines an unconditional floor with a speed-dependent bonus.
     # Local MOTOR/task reward for locomotion. Faster movement is rewarded up to
     # a preferred-speed threshold; speed above that threshold is penalized.
     # This makes continued traversal intrinsically valuable without requiring
@@ -118,12 +110,12 @@ class Config:
     )
     speed_threshold: float = 1.00  # speeds above this incur a local penalty
     overspeed_penalty_coef: float = 0.18  # quadratic penalty above speed_threshold
-    reward_cross_bonus: float = 0.60  # was 1.50 (now mostly unconditional "floor")
+    reward_cross_bonus: float = 0.60  # unconditional crossing reward
     reward_slow_bonus: float = (
-        1.65  # was 0.75 (now the dominant, speed-conditional term)
+        1.65  # speed-dependent crossing bonus
     )
     reward_slow_speed: float = (
-        0.65  # was 0.32 (widened so gradient exists at typical speeds)
+        0.65  # scale of the slowing reward
     )
     end_bonus: float = 0.00  # movement reward, not an end signal, drives traversal
     timeout_penalty: float = 1.50
@@ -191,20 +183,12 @@ class Config:
     # BG representation learning: preserve a high-dimensional reward-weighted
     # version of the incoming HPC/VIS context before collapsing to scalar value.
     #
-    # FIX: basis_loss (a pure reconstruction/regularization term) was weighted
-    # 5x higher than event_loss, even though event_loss is the *only* signal
-    # that trains bg_events -> bg_imminence -> the vigor-shaping penalty that
-    # is supposed to teach MOTOR to decelerate. The shared reward_basis_head
-    # was being optimized almost entirely for reconstruction, so bg_imminence
-    # likely wasn't spatially localized around the reward site. Rebalanced so
-    # the event head gets a real training signal, and raised the vigor coef
-    # now that it should actually carry useful, localized information.
-    bg_basis_loss_coef: float = 0.30  # was 1.0
+    bg_basis_loss_coef: float = 0.30
     bg_value_loss_coef: float = 0.55
-    bg_event_loss_coef: float = 0.55  # was 0.20
+    bg_event_loss_coef: float = 0.55
     bg_comm_loss_coef: float = 0.0  # deprecated compatibility field
     # Dense MOTOR credit from learned BG reward imminence; no position input.
-    bg_vigor_shaping_coef: float = 0.22  # was 0.12
+    bg_vigor_shaping_coef: float = 0.22
     bg_imminence_temperature: float = 1.0
     gamma_rl: float = 0.985
     gae_lambda: float = 0.95
