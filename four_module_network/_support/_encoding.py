@@ -17,7 +17,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from threadpoolctl import threadpool_limits
-from four_module_network import tdas as model
+from four_module_network import dc2 as model
 from four_module_network._paths import ROOT
 
 SRC = ROOT / "results_four_module_hpc_module_only_seed18"
@@ -114,7 +114,8 @@ def score(y, p, mask):
 
 # Validate cache provenance before fitting. Gated predictors distinguish crossing
 # itself from delivered reward within the same post-crossing window.
-def run(plot=True, reward_outcome=False, navigation_only=False, gated_outcome=False):
+def run(plot=True, reward_outcome=False, navigation_only=False, gated_outcome=False,
+        allow_hpc_lesion=False):
     assert sum([reward_outcome, navigation_only, gated_outcome]) <= 1
     checkpoint = torch.load(
         SRC / "checkpoint.pt", map_location="cpu", weights_only=False
@@ -123,7 +124,9 @@ def run(plot=True, reward_outcome=False, navigation_only=False, gated_outcome=Fa
     assert model._cache_matches(checkpoint, config), (
         "Checkpoint does not match current model"
     )
-    assert not config.lesion_hpc, "Figure 5 requires the intact four-region model"
+    assert not config.lesion_hpc or allow_hpc_lesion, (
+        "Lesioned encoding requires explicit allow_hpc_lesion=True"
+    )
     checksum = hashlib.sha256((SRC / "checkpoint.pt").read_bytes()).hexdigest()
     previous = json.loads((CACHE / "methods.json").read_text())
     assert previous["checkpoint_sha256"] == checksum
@@ -132,6 +135,8 @@ def run(plot=True, reward_outcome=False, navigation_only=False, gated_outcome=Fa
         == hashlib.sha256(Path(model.__file__).read_bytes()).hexdigest()
     )
     ev = dict(np.load(CACHE / "evaluation.npz"))
+    if config.lesion_hpc:
+        assert np.count_nonzero(ev["HPC"]) == 0, "Lesioned HPC must remain silent"
     config.eval_episodes = len(ev["pos"])
     delay = config.sensory_delay
     expected_tag = np.zeros_like(ev["reward_event"])

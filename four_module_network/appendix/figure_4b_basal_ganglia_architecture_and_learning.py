@@ -9,7 +9,7 @@ SECTION = {'package': 'four_module_network',
  'figure': '4b',
  'title': 'Basal ganglia architecture and learning',
  'label': 'app:navigation-bg-diagram',
- 'components': [['four_module_network.tdas', 'BasalGanglia']],
+ 'components': [['four_module_network.dc2', 'BasalGanglia']],
  'actions': {'train': {'module': 'four_module_network._support.train_snapshot_batch', 'args': []}},
  'note': ''}
 

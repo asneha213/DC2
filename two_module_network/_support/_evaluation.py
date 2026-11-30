@@ -15,7 +15,7 @@ import torch
 from sklearn.model_selection import KFold
 from two_module_network.task import TaskConfig
 from two_module_network.task import TrackingTask
-from two_module_network.tdas import build_models
+from two_module_network.dc2 import build_models
 from two_module_network._paths import checkpoint_path
 from two_module_network._paths import REGIMES
 from two_module_network._support import _statistics as stats

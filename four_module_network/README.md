@@ -1,6 +1,6 @@
-# Four-module TADS: run Methods and Appendix sections
+# Four-module DC²: run Methods and Appendix sections
 
-The canonical network implementation is [`tdas.py`](tdas.py). Section scripts orchestrate shared code in `_support/`; they do not contain duplicate networks. [Machine-readable section index](sections.json).
+The canonical network implementation is [`dc2.py`](dc2.py). Section scripts orchestrate shared code in `_support/`; they do not contain duplicate networks. [Machine-readable section index](sections.json).
 
 ## Setup and command conventions
 
@@ -231,6 +231,26 @@ python -m "$SECTION_MODULE" train --seed 18 --targets 1600 --out-root "$NAVIGATI
 ```
 
 The command trains **one intact seed of the complete four-module network**, not one isolated module. Shared by all architecture sections. Writes `seed_18/update_1600/checkpoint.pt` and related training/evaluation outputs below `$NAVIGATION_RUN`. Train seeds 18–27 for Figures 4–6a, and 18–47 for BOLD; the cohort loop is below. Diagrams are static; assemble/compile them separately.
+
+### Figures 4d and 5a,d–f — HPC lesion before training
+
+[Script](appendix/figure_4_5_pretraining_hpc_lesion.py).
+
+```sh
+python -m four_module_network.appendix.figure_4_5_pretraining_hpc_lesion fit --workers 2
+python -m four_module_network.appendix.figure_4_5_pretraining_hpc_lesion plot
+```
+
+Requires lesioned seeds 18–27 at 1,600 updates in
+`artifacts/hpc_lesioned_delay1_sensory3_bg_unmasked_updates1600/`, intact training
+histories in `$NAVIGATION_RUN`, and the saved seed-18 spatial maps under
+`artifacts/four_module_network/hpc_lesioned_delay1_sensory3_updates1600_10seeds/spatial_seed18/`.
+`fit` records 300 autonomous sessions per lesioned seed and refits the Figure 5d–f
+encoding/decoding analyses. `plot` writes tables, provenance, PDF and PNG to
+`artifacts/four_module_network/pretraining_hpc_lesion_appendix/` and installs
+`appendix_pretraining_hpc_lesion.pdf` in the manuscript figure directory. It does
+not train new networks. Silent HPC units are displayed explicitly; their encoding
+median is undefined when no units pass the selection criterion.
 
 ### Figure 6b,c — Paired module comparisons
 

@@ -1,6 +1,6 @@
-# Two-module TADS: run Methods and Appendix sections
+# Two-module DC²: run Methods and Appendix sections
 
-The canonical network implementation is [`tdas.py`](tdas.py). Section scripts orchestrate shared code in `_support/`; they do not contain duplicate networks. [Machine-readable section index](sections.json).
+The canonical network implementation is [`dc2.py`](dc2.py). Section scripts orchestrate shared code in `_support/`; they do not contain duplicate networks. [Machine-readable section index](sections.json).
 
 ## Setup and command conventions
 
@@ -129,12 +129,12 @@ python -m "$SECTION_MODULE" fit --run "$TRACKING_RUN" --seeds 10
 
 One shared run fits both population and 21-step input-history decoders, using complete 2,200-update checkpoints. Writes cached fits under `$TRACKING_RUN/figure3_10_seeds/decoding_seeds/` and pooled tables under `decoding/`. Run once for both 3a and 3b; assemble Figure 3 afterward.
 
-### Figure 3c–g — Empirical signatures of TADS
+### Figure 3c–g — Empirical signatures of DC²
 
-[Script](methods/figure_3c_g_empirical_signatures_of_tads.py).
+[Script](methods/figure_3c_g_empirical_signatures_of_dc2.py).
 
 ```sh
-SECTION_MODULE=two_module_network.methods.figure_3c_g_empirical_signatures_of_tads
+SECTION_MODULE=two_module_network.methods.figure_3c_g_empirical_signatures_of_dc2
 python -m "$SECTION_MODULE" evaluate --run "$TRACKING_RUN" --seeds 10
 ```
 

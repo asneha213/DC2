@@ -23,7 +23,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from four_module_network import tdas as m
+from four_module_network import dc2 as m
 
 
 def lap_splits(ev, cfg):
@@ -79,9 +79,9 @@ def main(source=RESULTS, out_dir=ARTIFACTS / "figure5a_d"):
 
         m = training_runtime(condition)
     else:
-        from four_module_network import tdas
+        from four_module_network import dc2
 
-        m = tdas
+        m = dc2
     cfg = m.config_from_checkpoint(checkpoint)
     assert tuple(cfg.visual_horizons) == (1, 5, 12, 24)
     assert m._cache_matches(checkpoint, cfg), "Incompatible checkpoint"

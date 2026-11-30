@@ -9,9 +9,9 @@ SECTION = {'package': 'four_module_network',
  'figure': '4b',
  'title': 'Visual module VIS',
  'label': 'methods:vis',
- 'components': [['four_module_network.tdas', 'PredictiveVisHpc'],
-                ['four_module_network.tdas', 'future_visual_targets'],
-                ['four_module_network.tdas', 'update_representation']],
+ 'components': [['four_module_network.dc2', 'PredictiveVisHpc'],
+                ['four_module_network.dc2', 'future_visual_targets'],
+                ['four_module_network.dc2', 'update_representation']],
  'actions': {'train': {'module': 'four_module_network._support.train_snapshot_batch', 'args': []}},
  'note': ''}
 

@@ -1,8 +1,4 @@
-"""Numerical regression against the exact code present before the TDAS rename.
-
-The snapshot is created before refactoring; it is independent of the renamed
-modules and includes the user's most recent model changes (not an older cohort).
-"""
+"""Numerical regression against the archived pre-refactor implementation."""
 
 import ast
 import importlib.util
@@ -17,11 +13,11 @@ import torch
 from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parents[1]
-BEFORE = ROOT / "artifacts/tdas_refactor_2026_11_16/before"
+BEFORE = ROOT / "artifacts/dc2_refactor_2026_11_16/before"
 
 
 def reference(package):
-    name = package + "._before_tdas_refactor"
+    name = package + "._before_dc2_refactor"
     spec = importlib.util.spec_from_file_location(
         name, BEFORE / package / "predictive_communication.py"
     )
@@ -52,18 +48,24 @@ def equal(left, right):
 
 
 @pytest.mark.parametrize("package", ["two_module_network", "four_module_network"])
-@pytest.mark.requires_files("artifacts/tdas_refactor_2026_11_16/before")
+@pytest.mark.requires_files("artifacts/dc2_refactor_2026_11_16/before")
 def test_model_definitions_unchanged_and_alias_identity(package):
-    current = __import__(package + ".tdas", fromlist=["tdas"])
+    current = __import__(package + ".dc2", fromlist=["dc2"])
     old = __import__(
         package + ".predictive_communication", fromlist=["predictive_communication"]
     )
     assert old is current
 
     def definitions(path):
+        tree = ast.parse(path.read_text())
+        # The logging helper moved with the support package; numerical code is unchanged.
+        for node in ast.walk(tree):
+            if (isinstance(node, ast.ImportFrom) and node.level == 1
+                    and node.module == "factorial.long_run_logging"):
+                node.module = "_support.factorial.long_run_logging"
         return {
             n.name: ast.dump(n, include_attributes=False)
-            for n in ast.parse(path.read_text()).body
+            for n in tree.body
             if isinstance(n, (ast.FunctionDef, ast.ClassDef))
         }
 
@@ -73,9 +75,9 @@ def test_model_definitions_unchanged_and_alias_identity(package):
 
 
 @pytest.mark.parametrize("regime", ["prediction", "raw", "no_ec"])
-@pytest.mark.requires_files("artifacts/tdas_refactor_2026_11_16/before")
+@pytest.mark.requires_files("artifacts/dc2_refactor_2026_11_16/before")
 def test_two_module_three_updates_bitwise(regime, tmp_path):
-    from two_module_network import tdas
+    from two_module_network import dc2
     from two_module_network._paths import checkpoint_path
 
     old = reference("two_module_network")
@@ -95,7 +97,7 @@ def test_two_module_three_updates_bitwise(regime, tmp_path):
                 SimpleNamespace(**{**kwargs, "out": str(tmp_path / str(i))}),
                 torch.device("cpu"),
             )
-            for i, module in enumerate([old, tdas])
+            for i, module in enumerate([old, dc2])
         ]
     equal(*outputs)
     a = torch.load(
@@ -110,11 +112,11 @@ def test_two_module_three_updates_bitwise(regime, tmp_path):
     equal(a, b)
 
 
-@pytest.mark.requires_files("artifacts/tdas_refactor_2026_11_16/before")
+@pytest.mark.requires_files("artifacts/dc2_refactor_2026_11_16/before")
 def test_four_module_three_updates_and_evaluation_bitwise(tmp_path):
-    from four_module_network import tdas
+    from four_module_network import dc2
 
-    modules = [reference("four_module_network"), tdas]
+    modules = [reference("four_module_network"), dc2]
     outputs = []
     torch.set_num_threads(1)
     with threadpool_limits(limits=1):

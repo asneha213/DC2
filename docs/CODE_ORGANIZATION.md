@@ -4,10 +4,10 @@ Each network has one model implementation and a set of figure/analysis entry poi
 
 | Location | Purpose |
 | --- | --- |
-| `two_module_network/tdas.py` | Sensory GRU, motor actor–critic, and tracking rollout |
+| `two_module_network/dc2.py` | Sensory GRU, motor actor–critic, and tracking rollout |
 | `two_module_network/task.py` | Tracking environment, delays, command probes, and local sensory targets |
 | `two_module_network/_support/factorial/training.py` | Architecture-matched prediction/reconstruction × efference-copy training |
-| `four_module_network/tdas.py` | Navigation environment, queues, VIS/HPC/BG/MOTOR modules, and local training |
+| `four_module_network/dc2.py` | Navigation environment, queues, VIS/HPC/BG/MOTOR modules, and local training |
 | `<network>/methods/` | Public entry points named for manuscript figures and Methods analyses |
 | `<network>/appendix/` | Public entry points for supporting analyses |
 | `<network>/_support/` | Shared evaluation, fitting, statistics, and plotting implementations |
@@ -47,5 +47,5 @@ fits, so it can change subsequent sensory inputs. Landmark-context analyses use
 matched replay. BOLD signals are hypothetical observation models of hidden-state
 activity, not calibrated physiological measurements.
 
-The `predictive_communication.py` files alias the corresponding `tdas.py` modules
+The `predictive_communication.py` files alias the corresponding `dc2.py` modules
 for checkpoint and import compatibility; they are not separate model versions.

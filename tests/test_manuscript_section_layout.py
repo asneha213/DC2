@@ -62,7 +62,7 @@ def test_dispatch_preserves_fixed_arguments_and_restores_argv(package,monkeypatc
 
 def test_shared_kernel_paths_and_model_aliases_still_resolve():
     for package in PACKAGES:
-        model=importlib.import_module(package+'.tdas')
+        model=importlib.import_module(package+'.dc2')
         assert importlib.import_module(package+'.predictive_communication') is model
         paths=importlib.import_module(package+'._paths')
         assert paths.ROOT==ROOT

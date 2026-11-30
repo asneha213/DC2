@@ -9,7 +9,7 @@ SECTION = {'package': 'two_module_network',
  'figure': '2b',
  'title': 'Sensory architecture and learning',
  'label': 'app:tracking-sensory-diagram',
- 'components': [['two_module_network.tdas', 'Sender'],
+ 'components': [['two_module_network.dc2', 'Sender'],
                 ['two_module_network.task', 'local_sensory_targets']],
  'actions': {},
  'note': ''}

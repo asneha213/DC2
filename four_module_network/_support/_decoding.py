@@ -23,7 +23,7 @@ import pandas as pd
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
-from four_module_network import tdas as m
+from four_module_network import dc2 as m
 
 from four_module_network._paths import ROOT
 

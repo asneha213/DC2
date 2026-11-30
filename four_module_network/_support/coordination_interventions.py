@@ -326,7 +326,7 @@ def main():
             bg='Existing BG event-head probabilities, strictly future native BG-receipt-clock reward targets; mask incomplete horizon tails. Balanced Brier averages positive and negative errors equally within each horizon, then horizons. Also save unbalanced Brier and event rates. Different closed-loop histories remain a limitation.',
             inference='Seed is independent unit. Paired two-sided t tests; Holm 36 comparisons per endpoint (4 endpoints). Separate across-vs-within family of 9 pathways per endpoint. No selection on significance.',
             timing='Seed18: identity substitutions exact; .1 message impulse at step30; all states/actions unchanged before native delay and direct receiver first changes at expected arrival. This validates transport and sensitivity, not task-aligned sender-state perturbation.',
-            limits='Tests necessity/content/timing sensitivity in the trained network, not superiority of TADS training. Training-rule necessity requires matched retraining and compute/parameter controls. No manuscript modifications.')
+            limits='Tests necessity/content/timing sensitivity in the trained network, not superiority of DC2 training. Training-rule necessity requires matched retraining and compute/parameter controls. No manuscript modifications.')
         (a.out/'protocol.json').write_text(json.dumps(protocol,indent=2))
     torch.set_num_threads(1)
     with threadpool_limits(limits=1):

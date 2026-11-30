@@ -67,7 +67,7 @@ def main(argv=None):
     order = ["inverse"] + ORDER + ["zero"]
     labels = [
         "Hand-designed controller",
-        "TADS (Prediction + EC)",
+        "$DC^2$ (Prediction + EC)",
         "Prediction, no EC",
         "Reconstruction + EC",
         "Reconstruction, no EC",

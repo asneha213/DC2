@@ -9,7 +9,7 @@ SECTION = {'package': 'four_module_network',
  'figure': '4b',
  'title': 'Visual architecture and learning',
  'label': 'app:navigation-vis-diagram',
- 'components': [['four_module_network.tdas', 'PredictiveVisHpc']],
+ 'components': [['four_module_network.dc2', 'PredictiveVisHpc']],
  'actions': {'train': {'module': 'four_module_network._support.train_snapshot_batch', 'args': []}},
  'note': ''}
 

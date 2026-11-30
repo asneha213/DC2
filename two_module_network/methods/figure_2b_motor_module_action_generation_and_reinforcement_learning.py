@@ -9,7 +9,7 @@ SECTION = {'package': 'two_module_network',
  'figure': '2b',
  'title': 'Motor module action generation and reinforcement learning',
  'label': 'methods:tracking-motor',
- 'components': [['two_module_network.tdas', 'Motor'],
+ 'components': [['two_module_network.dc2', 'Motor'],
                 ['two_module_network._support.factorial.training', 'run']],
  'actions': {'train': {'module': 'two_module_network._support.factorial.run_longer', 'args': []}},
  'note': ''}

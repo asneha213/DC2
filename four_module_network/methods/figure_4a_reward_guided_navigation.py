@@ -9,8 +9,8 @@ SECTION = {'package': 'four_module_network',
  'figure': '4a',
  'title': 'Reward-guided navigation',
  'label': 'methods:navigation-system',
- 'components': [['four_module_network.tdas', 'Config'],
-                ['four_module_network.tdas', 'VariableGainCorridor']],
+ 'components': [['four_module_network.dc2', 'Config'],
+                ['four_module_network.dc2', 'VariableGainCorridor']],
  'actions': {'train': {'module': 'four_module_network._support.train_snapshot_batch', 'args': []}},
  'note': ''}
 

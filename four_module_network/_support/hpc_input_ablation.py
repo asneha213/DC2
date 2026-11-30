@@ -23,7 +23,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from four_module_network import tdas as m
+from four_module_network import dc2 as m
 from four_module_network._support import _decoding as dec
 from four_module_network._support.causal_communication import collect
 from four_module_network._support.causal_communication import summarize

@@ -26,7 +26,7 @@ through the whole network. Sensory successor targets never use position.
 # heads while gradients stop at the sending module’s recurrent state.
 # Communication delays count discrete simulation steps, not seconds. BOLD time
 # conversion is a separate analysis assumption in _bold.py.
-# Run: python -m four_module_network.tdas --help
+# Run: python -m four_module_network.dc2 --help
 
 from __future__ import annotations
 

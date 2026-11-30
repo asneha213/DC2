@@ -34,7 +34,7 @@ def train_one(opts):
     import torch
     from threadpoolctl import threadpool_limits
     from two_module_network._support.factorial.training import run as factorial_run
-    from two_module_network.tdas import run as original_run
+    from two_module_network.dc2 import run as original_run
 
     out = opts.out / "training" / opts.condition / f"seed_{opts.seed}"
     if out.exists() and any(out.iterdir()):

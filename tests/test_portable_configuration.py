@@ -11,7 +11,7 @@ from two_module_network._paths import checkpoint_path
 
 @pytest.mark.parametrize("package", ["two_module_network", "four_module_network"])
 def test_compatibility_name_shares_runtime_state(package):
-    canonical = importlib.import_module(package + ".tdas")
+    canonical = importlib.import_module(package + ".dc2")
     alias = importlib.import_module(package + ".predictive_communication")
     assert alias is canonical
 

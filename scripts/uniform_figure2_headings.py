@@ -45,7 +45,7 @@ for b in ref.get_text('dict')['blocks']:
   if text not in keys:continue
   r=pymupdf.Rect(l['bbox']);x=r.x0;y=(r.y0+r.y1)/2
   heading((x-1,r.y0-2,x+r.width*1.20+3,r.y1+2),
-          'Inverse controller (privileged)' if text==keys[0] else ('TADS (prediction + EC)' if text=='Prediction + EC' else text),
+          'Inverse controller (privileged)' if text==keys[0] else ('$DC^2$ (prediction + EC)' if text=='Prediction + EC' else text),
           x,y+3.4,pymupdf.sRGB_to_pdf(l['spans'][0]['color']),False)
 panel_labels=[('a',(20,8,43,34),25,25),('b',(445,3,474,29),452,25),
               ('c',(3,418,26,445),9,423),('d',(211,418,238,445),218,423),

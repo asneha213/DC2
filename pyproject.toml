@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tads-research"
+name = "dc2-research"
 version = "0.1.0"
-description = "Time-aligned distributed synthesis of sensorimotor and navigation networks"
+description = "Delay-compensated distributed coordination of sensorimotor and navigation networks"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

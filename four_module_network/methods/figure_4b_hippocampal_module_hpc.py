@@ -9,9 +9,9 @@ SECTION = {'package': 'four_module_network',
  'figure': '4b',
  'title': 'Hippocampal module HPC',
  'label': 'methods:hpc',
- 'components': [['four_module_network.tdas', 'PredictiveVisHpc'],
-                ['four_module_network.tdas', 'sensory_successor_targets'],
-                ['four_module_network.tdas', 'hpc_local_loss']],
+ 'components': [['four_module_network.dc2', 'PredictiveVisHpc'],
+                ['four_module_network.dc2', 'sensory_successor_targets'],
+                ['four_module_network.dc2', 'hpc_local_loss']],
  'actions': {'train': {'module': 'four_module_network._support.train_snapshot_batch', 'args': []}},
  'note': ''}
 

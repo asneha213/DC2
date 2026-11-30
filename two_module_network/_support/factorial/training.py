@@ -14,11 +14,11 @@ import torch
 from torch import nn
 from torch.distributions import Normal
 from pathlib import Path
-from two_module_network.tdas import Sender
-from two_module_network.tdas import Motor
-from two_module_network.tdas import H
-from two_module_network.tdas import DS
-from two_module_network.tdas import DAB
+from two_module_network.dc2 import Sender
+from two_module_network.dc2 import Motor
+from two_module_network.dc2 import H
+from two_module_network.dc2 import DS
+from two_module_network.dc2 import DAB
 from two_module_network.task import TaskConfig
 from two_module_network.task import TrackingTask
 from two_module_network.task import local_sensory_targets

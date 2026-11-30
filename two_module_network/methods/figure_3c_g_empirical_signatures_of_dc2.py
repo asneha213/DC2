@@ -1,4 +1,4 @@
-"""Methods: Figure 3c,g: Empirical signatures of TADS.
+"""Methods: Figure 3c,g: Empirical signatures of DC2.
 
 Run with --help for actions, or source to inspect the shared implementation.
 """
@@ -7,7 +7,7 @@ from two_module_network._support.section_cli import main as run_section
 SECTION = {'package': 'two_module_network',
  'kind': 'methods',
  'figure': '3c_g',
- 'title': 'Empirical signatures of TADS',
+ 'title': 'Empirical signatures of DC2',
  'label': 'methods:empirical-signatures',
  'components': [['two_module_network._support._probes', 'recompute'],
                 ['two_module_network._support.factorial.no_probe_message_shuffle', 'evaluate']],

@@ -10,7 +10,7 @@ Control entry points select raw inputs or no-EC sensory reconstruction.
 # Training arrays use [time, parallel environment, feature] order. EC means
 # efference copy: the delayed copy of the issued motor command. Messages are
 # detached before MOTOR training so its reward loss does not train the sender.
-# Run: python -m two_module_network.tdas --help
+# Run: python -m two_module_network.dc2 --help
 
 import argparse, csv, random
 from pathlib import Path
@@ -389,7 +389,7 @@ def run(regime, seed, args, device):
                 flush=True,
             )
             if getattr(args, "long_run_logging", False):
-                from .factorial.long_run_logging import record
+                from ._support.factorial.long_run_logging import record
 
                 record(
                     args,

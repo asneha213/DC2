@@ -39,7 +39,7 @@
     "label": "methods:tracking-sensory",
     "components": [
       [
-        "two_module_network.tdas",
+        "two_module_network.dc2",
         "Sender"
       ],
       [
@@ -65,7 +65,7 @@
     "label": "methods:tracking-motor",
     "components": [
       [
-        "two_module_network.tdas",
+        "two_module_network.dc2",
         "Motor"
       ],
       [
@@ -223,7 +223,7 @@
     "package": "two_module_network",
     "kind": "methods",
     "figure": "3c_g",
-    "title": "Empirical signatures of TADS",
+    "title": "Empirical signatures of DC2",
     "label": "methods:empirical-signatures",
     "components": [
       [
@@ -245,8 +245,8 @@
       }
     },
     "note": "",
-    "script": "two_module_network/methods/figure_3c_g_empirical_signatures_of_tads.py",
-    "module": "two_module_network.methods.figure_3c_g_empirical_signatures_of_tads"
+    "script": "two_module_network/methods/figure_3c_g_empirical_signatures_of_dc2.py",
+    "module": "two_module_network.methods.figure_3c_g_empirical_signatures_of_dc2"
   },
   {
     "package": "two_module_network",
@@ -284,7 +284,7 @@
     "label": "app:tracking-sensory-diagram",
     "components": [
       [
-        "two_module_network.tdas",
+        "two_module_network.dc2",
         "Sender"
       ],
       [
@@ -305,7 +305,7 @@
     "label": "app:tracking-motor-diagram",
     "components": [
       [
-        "two_module_network.tdas",
+        "two_module_network.dc2",
         "Motor"
       ],
       [

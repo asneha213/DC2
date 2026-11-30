@@ -18,7 +18,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import roc_auc_score
-from four_module_network import tdas as m
+from four_module_network import dc2 as m
 from four_module_network._support import _encoding as enc
 from four_module_network._support import _decoding as dec
 from four_module_network._support import _reward as rew
@@ -105,7 +105,7 @@ def reward_panel(cache, out):
     )
 
 
-def run_seed(source, out, threads):
+def run_seed(source, out, threads, allow_hpc_lesion=False):
     out.mkdir(parents=True, exist_ok=True)
     checkpoint = source / "checkpoint.pt"
     identity = {
@@ -130,6 +130,7 @@ def run_seed(source, out, threads):
     runtime = training_runtime("learned_only")
     cfg = runtime.config_from_checkpoint(ck)
     assert runtime._cache_matches(ck, cfg)
+    assert not cfg.lesion_hpc or allow_hpc_lesion, "Use the HPC lesion appendix entry point"
     assert cfg.bg_target_rule == "legacy_unmasked_v3" and cfg.updates >= 1200
     assert all(
         getattr(cfg, k) >= 0
@@ -193,7 +194,7 @@ def run_seed(source, out, threads):
             previous = torch.get_default_dtype()
             try:
                 torch.set_default_dtype(torch.float64)
-                enc.run(plot=False, gated_outcome=True)
+                enc.run(plot=False, gated_outcome=True, allow_hpc_lesion=allow_hpc_lesion)
             finally:
                 torch.set_default_dtype(previous)
     (out / "complete.json").write_text(json.dumps({"seed": cfg.seed, "complete": True}))

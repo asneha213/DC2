@@ -512,7 +512,7 @@ def probes(data_dir, output, seeds=range(1, 11)):
     axs[0].set(
         title="Motor commands have\ndelayed effects",
         xlabel="Steps after probe",
-        ylabel="Physical-state change\nvs omitted-probe replay",
+        ylabel="Change in physical state\ncaused by motor probe",
         xticks=[0, 2, 11, 14],
         xticklabels=["0", r"$\tau_{ms}$", r"$\tau_a+1$", r"$\tau_a+\tau_s+1$"],
     )

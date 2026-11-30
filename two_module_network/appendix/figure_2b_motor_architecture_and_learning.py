@@ -9,7 +9,7 @@ SECTION = {'package': 'two_module_network',
  'figure': '2b',
  'title': 'Motor architecture and learning',
  'label': 'app:tracking-motor-diagram',
- 'components': [['two_module_network.tdas', 'Motor'],
+ 'components': [['two_module_network.dc2', 'Motor'],
                 ['two_module_network._support.factorial.training', 'run']],
  'actions': {},
  'note': ''}

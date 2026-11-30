@@ -17,7 +17,7 @@ import pandas as pd
 import torch
 from scipy.stats import ttest_1samp
 from threadpoolctl import threadpool_limits
-from four_module_network import tdas as net
+from four_module_network import dc2 as net
 from four_module_network._support import _cost as cost
 from four_module_network._support import _bold as bold
 from four_module_network._support import _signals as rpe

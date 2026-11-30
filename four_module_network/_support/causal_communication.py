@@ -21,7 +21,7 @@ import pandas as pd
 import torch
 from threadpoolctl import threadpool_limits
 
-from four_module_network import tdas as m
+from four_module_network import dc2 as m
 from four_module_network._support import _decoding as decoding
 from four_module_network._paths import RESULTS
 from four_module_network._paths import ARTIFACTS

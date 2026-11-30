@@ -1,7 +1,9 @@
-# TADS
+# DC²
 
-**Time-aligned distributed synthesis:** recurrent modules exchange predictions to
+**Delay-compensated distributed coordination:** recurrent modules exchange predictions to
 coordinate behavior despite sensory, communication, and action delays.
+
+The [GitHub repository](https://github.com/asneha213/DC2) is named `DC2`; Python modules use `dc2` for valid import names.
 
 [Code organization](docs/CODE_ORGANIZATION.md) ·
 [Reproduction details](docs/REPRODUCIBILITY.md)
@@ -55,7 +57,7 @@ Train five conditions × ten seeds for 2,200 updates.
 Reuse Figure 2 checkpoints. The decoding step covers both population and history baselines.
 
 - [figure_3a_population_decoding_analysis.py](two_module_network/methods/figure_3a_population_decoding_analysis.py) — Fit population and history decoders (`fit`).
-- [figure_3c_g_empirical_signatures_of_tads.py](two_module_network/methods/figure_3c_g_empirical_signatures_of_tads.py) — Run probes and message shuffling (`evaluate`).
+- [figure_3c_g_empirical_signatures_of_dc2.py](two_module_network/methods/figure_3c_g_empirical_signatures_of_dc2.py) — Run probes and message shuffling (`evaluate`).
 - [manuscript.py](two_module_network/_support/manuscript.py) — Assemble (`--figures 3`).
 
 ### Figure 4

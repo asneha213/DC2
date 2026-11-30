@@ -149,7 +149,7 @@ def draw_population():
     fig.text(
         0.08,
         0.94,
-        "Population decoding of sensorimotor signals",
+        "Population decoding of sensorimotor signals in $DC^2$ and matched controls",
         fontsize=13,
         weight="bold",
     )
@@ -442,7 +442,7 @@ def main():
                 (x, 46.12 + row * 15.55), text,
                 fontname="paneltitle", fontfile=font_path, fontsize=12,
             )
-    heading = "Empirical signatures of TADS"
+    heading = "Empirical signatures of $DC^2$"
     probe_page.insert_text(
         ((probe_page.rect.width - title_font.text_length(heading, fontsize=16)) / 2, 20),
         heading, fontname="paneltitle", fontfile=font_path, fontsize=16,

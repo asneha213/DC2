@@ -7,11 +7,11 @@
     "label": "methods:navigation-system",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "Config"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "VariableGainCorridor"
       ]
     ],
@@ -33,19 +33,19 @@
     "label": "methods:navigation-network",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "TensorDelayQueue"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "PredictiveVisHpc"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "BasalGanglia"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "MotorPolicy"
       ]
     ],
@@ -67,15 +67,15 @@
     "label": "methods:vis",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "PredictiveVisHpc"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "future_visual_targets"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "update_representation"
       ]
     ],
@@ -97,15 +97,15 @@
     "label": "methods:hpc",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "PredictiveVisHpc"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "sensory_successor_targets"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "hpc_local_loss"
       ]
     ],
@@ -127,19 +127,19 @@
     "label": "methods:bg",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "BasalGanglia"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "bg_discounted_targets"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "bg_event_targets"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "update_bg"
       ]
     ],
@@ -161,19 +161,19 @@
     "label": "methods:motor",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "MotorPolicy"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "collect_rollout"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "gae"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "ppo_update"
       ]
     ],
@@ -195,11 +195,11 @@
     "label": "methods:spatial-tuning",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "classify_units_from_fit"
       ],
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "tuning"
       ],
       [
@@ -415,7 +415,7 @@
     "label": "app:navigation-vis-diagram",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "PredictiveVisHpc"
       ]
     ],
@@ -437,7 +437,7 @@
     "label": "app:navigation-hpc-diagram",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "PredictiveVisHpc"
       ]
     ],
@@ -459,7 +459,7 @@
     "label": "app:navigation-bg-diagram",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "BasalGanglia"
       ]
     ],
@@ -481,7 +481,7 @@
     "label": "app:navigation-motor-diagram",
     "components": [
       [
-        "four_module_network.tdas",
+        "four_module_network.dc2",
         "MotorPolicy"
       ]
     ],

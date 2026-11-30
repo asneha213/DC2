@@ -430,7 +430,7 @@ def figure6(out, sources):
     fig.text(
         0.065,
         0.975,
-        "Lesion and perturbation effects on the TDAS network",
+        "Lesion and perturbation effects on the $DC^2$ network",
         weight="bold",
         fontsize=13,
     )

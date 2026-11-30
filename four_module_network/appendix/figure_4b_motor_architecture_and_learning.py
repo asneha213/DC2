@@ -9,7 +9,7 @@ SECTION = {'package': 'four_module_network',
  'figure': '4b',
  'title': 'Motor architecture and learning',
  'label': 'app:navigation-motor-diagram',
- 'components': [['four_module_network.tdas', 'MotorPolicy']],
+ 'components': [['four_module_network.dc2', 'MotorPolicy']],
  'actions': {'train': {'module': 'four_module_network._support.train_snapshot_batch', 'args': []}},
  'note': ''}
 
