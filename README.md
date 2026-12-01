@@ -36,35 +36,42 @@ fits readouts, runs interventions, and assembles the requested figures:
 python -m reproduction run --out artifacts/reproduction --appendix --workers 2
 ```
 
-Run each figure independently, including its entire training and analysis pipeline:
+Run each figure separately using the same output folder. Each command trains any
+missing models and runs the required analyses; completed stages are reused:
 
 ```sh
 # Figure 1 — schematic; no training required
-python -m reproduction run --figures 1 --out artifacts/reproduce_figure1
+python -m reproduction run --figures 1 --out artifacts/reproduction
 
 # Figure 2 — train tracking models, evaluate, and plot
-python -m reproduction run --figures 2 --out artifacts/reproduce_figure2
+python -m reproduction run --figures 2 --out artifacts/reproduction
 
-# Figure 3 — train tracking models, decode, run interventions, and plot
-python -m reproduction run --figures 3 --out artifacts/reproduce_figure3
+# Figure 3 — reuse tracking models from Figure 2, decode, run interventions, and plot
+python -m reproduction run --figures 3 --out artifacts/reproduction
 
 # Figure 4 — train navigation models, evaluate, and plot
-python -m reproduction run --figures 4 --out artifacts/reproduce_figure4
+python -m reproduction run --figures 4 --out artifacts/reproduction
 
-# Figure 5 — train navigation models, fit representation analyses, and plot
-python -m reproduction run --figures 5 --out artifacts/reproduce_figure5
+# Figure 5 — reuse navigation models from Figure 4, fit representation analyses, and plot
+python -m reproduction run --figures 5 --out artifacts/reproduction
 
-# Figure 6 — train navigation models, run silencing and BOLD analyses, and plot
-python -m reproduction run --figures 6 --out artifacts/reproduce_figure6
+# Figure 6 — reuse navigation models, train additional BOLD seeds, analyze, and plot
+python -m reproduction run --figures 6 --out artifacts/reproduction
 ```
 
 These commands use the full manuscript training settings and run offline once
 Python dependencies are installed. Figure 1 requires LaTeX. Each fresh output
 directory starts from scratch; final figures are saved in its `figures/` subfolder.
 Figure 5b retains the packaged experimental comparison; all model-derived panels
-are regenerated. Separate output directories train independent copies of shared
-cohorts. To reuse models across figures, use one output directory, or request
-several figures together with `--figures 2 3`.
+are regenerated. Run these commands in any order: Figure 3 reuses Figure 2
+checkpoints when available, and Figures 4–6 share navigation checkpoints. Figure 6
+trains only the additional seeds needed for its thirty-network BOLD cohort when
+the ten-network navigation cohort already exists. You can also request several
+figures together with `--figures 2 3`.
+
+Keep the same output path, source code, and profile to reuse completed stages. If
+you already started with a different output folder, use that folder for subsequent
+figures instead of starting a new one. Keep smoke runs in their separate folder.
 
 Dependencies are automatic: Figure 5 trains its navigation cohort; Figure 6 trains
 all thirty networks needed for BOLD and reuses ten for the channel interventions.
