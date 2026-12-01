@@ -80,7 +80,7 @@ def signflip(v, signs):
 
 def analyze(data):
     rng = np.random.default_rng(32017)
-    signs = (rng.integers(0, 2, size=(99999, 30), dtype=np.int8) * 2 - 1).astype(float)
+    signs = (rng.integers(0, 2, size=(99999, len(SEEDS)), dtype=np.int8) * 2 - 1).astype(float)
     arrays = {}
     omnibus = []
     rows = []
@@ -138,7 +138,7 @@ def analyze(data):
     d["p_sign_median"] = [
         binomtest(int((a > 0).sum()), int((a != 0).sum()), 0.5).pvalue for a in v.T
     ]
-    draws = rng.integers(30, size=(10000, 30))
+    draws = rng.integers(len(SEEDS), size=(10000, len(SEEDS)))
     ci = np.quantile(
         np.stack([v[idx].mean(0) for idx in draws]), [0.025, 0.975], axis=0
     )
@@ -182,7 +182,7 @@ def analyze(data):
                     dz=value.mean() / value.std(ddof=1),
                     n_positive=int((value > 0).sum()),
                     skewness=skew(value, bias=False),
-                    p_sign_median=binomtest(int((value > 0).sum()), 30, 0.5).pvalue,
+                    p_sign_median=binomtest(int((value > 0).sum()), len(SEEDS), 0.5).pvalue,
                 )
             )
     it = pd.DataFrame(interaction)
@@ -262,7 +262,7 @@ def plots(arrays, omni, d, it):
                 + "\n"
                 + ("Observed ΔR² (pp)" if j < 3 else "Paired response (SD)")
             )
-    fig.suptitle("Paired-network ROI profiles • 30 networks", fontsize=17)
+    fig.suptitle(f"Paired-network ROI profiles • {len(SEEDS)} networks", fontsize=17)
     fig.text(
         0.065,
         0.035,

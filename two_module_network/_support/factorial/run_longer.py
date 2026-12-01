@@ -49,6 +49,7 @@ def train_one(opts):
         print_every=25,
         regimes=[opts.condition],
         long_run_logging=True,
+        audit_original_550=getattr(opts, "audit_original_550", True),
     )
     args = SimpleNamespace(**values)
     torch.set_num_threads(1)

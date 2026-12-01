@@ -27,11 +27,11 @@ def read_scores(root, filename):
 
 
 def summarize(scores, keys, value):
-    draws = np.random.default_rng(4618).integers(30, size=(10000, 30))
+    draws = np.random.default_rng(4618).integers(len(SEEDS), size=(10000, len(SEEDS)))
     rows = []
     for key, g in scores.groupby(keys, sort=False):
         v = g.set_index("seed").loc[SEEDS, value].to_numpy()
-        assert len(v) == 30 and np.isfinite(v).all()
+        assert len(v) == len(SEEDS) and np.isfinite(v).all()
         lo, hi = np.quantile(v[draws].mean(1), [0.025, 0.975])
         rows.append(
             dict(
@@ -40,7 +40,7 @@ def summarize(scores, keys, value):
                 ci_low=lo,
                 ci_high=hi,
                 p=1.0 if np.all(v == 0) else ttest_1samp(v, 0).pvalue,
-                n_seeds=30,
+                n_seeds=len(SEEDS),
             )
         )
     frame = pd.DataFrame(rows)

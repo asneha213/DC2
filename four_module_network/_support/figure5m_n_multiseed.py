@@ -50,7 +50,19 @@ def reward_panel(cache, out):
     valid = (t >= 6) & (t + 20 < d.shape[1])
     s, t = s[valid], t[valid]
     y = ev["reward_event"][s, t].astype(int)
-    if len(np.unique(y)) < 2:
+    eligible = len(np.unique(y)) == 2
+    outer = []
+    if eligible:
+        outer = list(StratifiedGroupKFold(3, shuffle=True, random_state=714).split(np.zeros((len(y), 1)), y, s))
+        for fold, (train, test) in enumerate(outer):
+            if len(np.unique(y[train])) < 2:
+                eligible = False
+                break
+            inner = StratifiedGroupKFold(3, shuffle=True, random_state=400 + fold).split(np.zeros((len(train), 1)), y[train], s[train])
+            if any(len(np.unique(y[train[a]])) < 2 for a, b in inner):
+                eligible = False
+                break
+    if not eligible:
         pd.DataFrame(
             [
                 dict(
@@ -60,7 +72,7 @@ def reward_panel(cache, out):
                     metric="auc",
                     n_events=len(y),
                     n_omitted=int((y == 0).sum()),
-                    status="Unavailable: only one outcome class",
+                    status="Unavailable: outcome classes insufficient for nested session folds",
                 )
                 for r in dec.REGIONS
             ]
@@ -70,11 +82,6 @@ def reward_panel(cache, out):
     observed = arrival < d.shape[1]
     np.testing.assert_array_equal(
         ev["bg_reward_tag"][s[observed], arrival[observed]], y[observed]
-    )
-    outer = list(
-        StratifiedGroupKFold(3, shuffle=True, random_state=714).split(
-            np.zeros((len(y), 1)), y, s
-        )
     )
     rows = []
     predictions = {}
@@ -105,7 +112,7 @@ def reward_panel(cache, out):
     )
 
 
-def run_seed(source, out, threads, allow_hpc_lesion=False):
+def run_seed(source, out, threads, allow_hpc_lesion=False, episodes=300, minimum_updates=1200):
     out.mkdir(parents=True, exist_ok=True)
     checkpoint = source / "checkpoint.pt"
     identity = {
@@ -119,6 +126,7 @@ def run_seed(source, out, threads, allow_hpc_lesion=False):
             Path(rew.__file__),
         ]
     }
+    identity["evaluation_settings"] = dict(episodes=episodes, minimum_updates=minimum_updates)
     manifest = out / "identity.json"
     if manifest.exists() and json.loads(manifest.read_text()) != identity:
         raise ValueError(f"Source changed at {out}; use a fresh output directory")
@@ -131,7 +139,7 @@ def run_seed(source, out, threads, allow_hpc_lesion=False):
     cfg = runtime.config_from_checkpoint(ck)
     assert runtime._cache_matches(ck, cfg)
     assert not cfg.lesion_hpc or allow_hpc_lesion, "Use the HPC lesion appendix entry point"
-    assert cfg.bg_target_rule == "legacy_unmasked_v3" and cfg.updates >= 1200
+    assert cfg.bg_target_rule == "legacy_unmasked_v3" and cfg.updates >= minimum_updates
     assert all(
         getattr(cfg, k) >= 0
         for k in ["D_vh", "D_hv", "D_vb", "D_vm", "D_hm", "D_hb", "D_bm"]
@@ -139,7 +147,7 @@ def run_seed(source, out, threads, allow_hpc_lesion=False):
     cache = out / "evaluation"
     cache.mkdir(exist_ok=True)
     if not (cache / "evaluation.npz").exists():
-        cfg.eval_episodes = 300
+        cfg.eval_episodes = episodes
         cfg.device = "cpu"
         torch.set_default_dtype(torch.float32)
         torch.set_num_threads(threads)
@@ -168,7 +176,7 @@ def run_seed(source, out, threads, allow_hpc_lesion=False):
             checkpoint_sha256=digest(checkpoint),
             source_sha256=digest(m.__file__),
             seed=cfg.seed,
-            sessions=300,
+            sessions=episodes,
             horizon=cfg.horizon,
             condition="learned_only",
             bg_target_rule=cfg.bg_target_rule,

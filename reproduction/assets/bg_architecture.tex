@@ -1,0 +1,101 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\newcommand{\DCtwo}{\ensuremath{\mathrm{DC}^{2}}}
+\begin{document}
+\definecolor{visblue}{HTML}{24648A}
+\definecolor{hpcpurple}{HTML}{76539A}
+\definecolor{motororange}{HTML}{B87127}
+\definecolor{lossgreen}{HTML}{387A61}
+\definecolor{learningred}{HTML}{C53A3A}
+
+
+% Draw schematic populations rather than one circle per model unit.
+\newcommand{\smallnet}[5]{
+ \begin{scope}[shift={(#1,#2)}]
+  \foreach \i in {-1,0,1} \foreach \j in {-1,0,1}
+   \draw[#3!35,line width=0.850pt] (-.48,.24*\i) -- (.48,.24*\j);
+  \foreach \x in {-.48,.48} \foreach \y in {-.24,0,.24}
+   \draw[#3,fill=white,line width=0.850pt] (\x,\y) circle (.07);
+  \node[note,text=#3] at (-.48,-.59) {#4\\$\tanh$};
+  \node[note,text=#3] at (.48,-.59) {#5};
+  \draw[#3,line width=0.944pt,domain=-.23:.23,samples=22]
+   plot ({\x-.48},{-.96+.1*tanh(9*\x)});
+ \end{scope}}
+\newcommand{\recurrent}[3]{
+ \node[box,draw=#3,fill=#3!6,minimum width=23mm,minimum height=33.04mm] (gru) at (4,0) {};
+ \node[font=\sffamily\bfseries,text=#3] at (4,1.07) {#1 GRU};
+ \node[note] at (4,.74) {64 recurrent units};
+ \foreach \x/\y/\n in {3.35/.25/a,4/.4/b,4.65/.25/c,3.35/-.4/d,4/-.55/e,4.65/-.4/f}
+  \node[circle,draw=#3,fill=white,minimum size=2.7mm,inner sep=0pt] (g\n) at (\x,\y) {};
+ \foreach \u/\v in {a/b,b/c,a/d,b/e,c/f,d/e,e/f,d/b,e/c}
+  \draw[->,#3!65,line width=0.850pt] (g\u) -- (g\v);
+ \draw[flow,draw=#3,rounded corners=2pt] (4.65,-.8) -- (4.65,-1.13) -- (3.35,-1.13) -- (3.35,-.8);
+ \node[note,fill=#3!6,inner sep=1pt] at (4,-1.13) {$h^{#2}_{t-1}\!\to h^{#2}_t$};}
+\begin{tikzpicture}[y=1.18cm,
+ font=\sffamily\fontsize{10.3}{11.4}\selectfont,>={Stealth[length=1.7mm]},
+ flow/.style={->,line width=0.885pt,draw=black!80},
+ train/.style={flow,dashed,draw=learningred},
+ box/.style={draw=black!80,rounded corners=2pt,line width=0.850pt,align=center,inner sep=4pt},
+ note/.style={font=\sffamily\fontsize{8.7}{9.8}\selectfont,align=center,text=black!80}]
+
+\node[font=\sffamily\bfseries,anchor=west] at (-2.3,2.5) {BG: reward prediction, local training, and motor communication};
+\foreach \y/\name/\col in {1.2/hpc/hpcpurple,0/vis/visblue,-1.2/tag/lossgreen}
+ \node[box,draw=\col,fill=\col!9,minimum width=39mm,minimum height=11.80mm] (\name) at (-.3,\y) {};
+\node[note,anchor=west,align=left,text width=24mm] at (-.9,1.2) {\textbf{HPC: 24-D}\\3-step delay\\Learned $w$};
+\node[note,anchor=west,align=left,text width=24mm] at (-.9,0) {\textbf{VIS: 8-D}\\3-step delay};
+\node[note,anchor=west,align=left,text width=24mm] at (-.9,-1.2) {\textbf{Reward tag: 1-D}\\Via VIS; 3-step delay};
+% Cartoon context network, sensory bars, and reward droplet.
+\draw[hpcpurple] (-1.9,1.05) -- (-1.65,1.4) -- (-1.35,1.05) -- cycle;
+\foreach \x/\y in {-1.9/1.05,-1.65/1.4,-1.35/1.05} \fill[hpcpurple] (\x,\y) circle (.06);
+\foreach \x/\h in {-1.9/.3,-1.65/.5,-1.4/.2} \fill[visblue!65] (\x,-.25) rectangle ++(.13,\h);
+\draw[lossgreen,fill=lossgreen!25] (-1.65,-.9) .. controls (-2.15,-1.45) and (-1.15,-1.45) .. (-1.65,-.9);
+\node[box,fill=black!7,minimum width=5mm,minimum height=37.76mm] (cat) at (2.25,0) {\rotatebox{90}{33 features}};
+\foreach \name in {hpc,vis,tag} \draw[flow] (\name.east) -- (cat.west |- \name.east);
+\recurrent{BG}{B}{lossgreen}
+\draw[flow] (cat.east) -- (gru.west);
+\node[box,draw=lossgreen,fill=lossgreen!7,minimum width=24mm,minimum height=33.04mm] (basis) at (7.15,0) {};
+\node[note,text=lossgreen] at (7.15,1.03) {\textbf{Reward basis}};
+\smallnet{7.15}{.15}{lossgreen}{64}{24\\$\tanh$}
+\draw[flow] (gru.east) -- (basis.west);
+\foreach \y/\name in {1/value,-1.15/event}
+ \node[box,draw=lossgreen,fill=lossgreen!7,minimum width=22mm,minimum height=22.42mm] (\name) at (10.2,\y) {};
+\smallnet{10.2}{1.35}{lossgreen}{24}{4\\linear}
+\smallnet{10.2}{-.8}{lossgreen}{12}{3\\logits}
+\draw[flow] (basis.east) -- ++(.25,0) |- (value.west);
+\draw[flow] (basis.east) -- ++(.25,0) |- (event.west);
+\node[box,draw=lossgreen,text width=32mm] (vout) at (14,1)
+ {\textbf{Discounted reward}\\\fontsize{8.7}{9.8}\selectfont $\gamma=.50,.80,.95,.99$};
+\node[box,draw=lossgreen,text width=32mm] (eout) at (14,-1.15)
+ {\textbf{Reward within a window}\\\fontsize{8.7}{9.8}\selectfont $k=5,12,24$; sigmoid};
+\draw[flow] (value.east) -- (vout.west);
+\draw[flow] (event.east) -- (eout.west);
+% Local objective appears above outgoing communication.
+\node[font=\sffamily\bfseries,anchor=west,text=learningred] at (-2.3,-2.45) {Local training};
+\node[box,text width=38mm,draw=learningred] (targets) at (0,-4)
+ {\textbf{Recorded targets}\\\fontsize{8.7}{9.8}\selectfont Future received reward tags\\Discounted sums + event windows\\Fixed projection of input context};
+\node[box,text width=67mm,draw=learningred,fill=learningred!9] (loss) at (7,-4)
+ {$\mathcal L_B=.30\mathcal L_{\rm basis}+.55\mathcal L_{\rm value}+.55\mathcal L_{\rm event}$\\[4pt]
+ \fontsize{8.7}{9.8}\selectfont Basis MSE + reward-value MSE + event cross-entropy};
+\draw[flow,draw=learningred] (targets.east) -- (loss.west);
+\draw[learningred,line width=0.850pt] (vout.east) -- (15.9,1) -- (15.9,-1.15) -- (eout.east);
+\draw[flow,draw=learningred,rounded corners=3pt] (eout.south) -- (14,-4) -- (loss.east);
+\draw[train] (basis.south) -- (loss.north);
+\draw[train,rounded corners=3pt] (loss.south) -- (7,-5.1) -- (2.65,-5.1) -- (2.65,-2.4) -- (4,-2.4) -- (gru.south);
+\node[note,anchor=west] at (-2.3,-5.65) {Single-step GRU updates from stored rollout states; trains BG and incoming heads, with source states detached.};
+% Learned outgoing head and nonlearned reward-imminence pathway.
+\node[font=\sffamily\bfseries,anchor=west] at (-2.3,-6) {Outgoing communication to MOTOR};
+\node[box,draw=motororange,fill=motororange!9,minimum width=30mm,minimum height=31.86mm] (comm) at (5,-7.6) {};
+\node[note,text=motororange] at (5,-6.55) {\textbf{64-D BG state input}};
+\smallnet{5}{-7.25}{motororange}{32}{8\\$\tanh$}
+\node[box,draw=motororange,font=\sffamily\fontsize{8.7}{9.8}\selectfont] (stateport) at (1,-7.6) {BG state $h_t^B$\\from GRU above};
+\draw[flow,draw=motororange] (stateport.east) -- (comm.west);
+\node[box,draw=motororange,text width=30mm] (motor) at (9,-7.6) {\textbf{MOTOR context}\\\fontsize{8.7}{9.8}\selectfont 8-D; 2-step delay};
+\draw[flow] (comm.east) -- (motor.west);
+\node[note] at (5,-9.5) {MOTOR PPO trains this head;\\gradients stop at BG state};
+\draw[train] (5,-9.2) -- (comm.south);
+\node[box,draw=lossgreen,text width=36mm] (rho) at (13.65,-7.6)
+ {\textbf{Reward imminence}\\$\rho_t=\operatorname{mean}\sigma(e_{t,k})$\\\fontsize{8.7}{9.8}\selectfont 2-step delay; detached\\Motor vigor cost: $.22\rho_{t-2}v_t^2$};
+\node[note,text=lossgreen] at (13.65,-6.15) {From event probabilities above};
+\end{tikzpicture}
+\end{document}

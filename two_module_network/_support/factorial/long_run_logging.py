@@ -36,7 +36,7 @@ def record(
     tmp = out / "checkpoints/resume.tmp"
     torch.save(state, tmp)
     tmp.replace(out / "checkpoints/resume.pt")
-    if update == 550:
+    if update == 550 and getattr(args, "audit_original_550", True):
         old_path = (
             checkpoint_path("prediction" if regime == "prediction_ec" else "raw", seed)
             if regime in ("prediction_ec", "raw")

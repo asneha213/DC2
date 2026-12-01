@@ -13,6 +13,7 @@ PACKAGES = ('two_module_network', 'four_module_network')
 SECTIONS = [r for p in PACKAGES for r in json.loads((ROOT/p/'sections.json').read_text())]
 
 
+@pytest.mark.requires_files("paper/brain-wide representations/template.tex")
 def test_every_manuscript_method_and_appendix_subsection_has_one_entry():
     tex = (ROOT/'paper/brain-wide representations/template.tex').read_text()
     method_labels = []

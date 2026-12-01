@@ -35,7 +35,7 @@ def fit_ridge(x,y,mask,train,penalty):
         return reg.predict(sc.transform((z-xm).reshape(-1,x.shape[-1]))).reshape(y.shape)*ys+ym
     return predict, np.broadcast_to(ym,y.shape),supported,ys
 
-def run(seed,episodes):
+def run(seed,episodes, *, compare_previous=True):
     folder=OUT/f'seed_{seed}';folder.mkdir(parents=True,exist_ok=True)
     if (folder/'scores.csv').exists():return
     started=time.time();m,nets,c,ck=load(seed,episodes)
@@ -103,10 +103,11 @@ def run(seed,episodes):
     pd.DataFrame(choices).to_csv(folder/'ridge_choices.csv',index=False)
     pd.DataFrame(reward_choices).to_csv(folder/'reward_choices.csv',index=False)
     # Intact fits must reproduce the previous analysis under unchanged splits.
-    old=pd.read_csv(Path('artifacts/four_module_network/channel_population_decoding_10seeds')/f'seed_{seed}'/'scores.csv')
-    new=pd.DataFrame(rows)
-    for r in REGIONS:
-        np.testing.assert_allclose(new[(new.path=='intact')&(new.region==r)].score,old[(old.path=='intact')&(old.region==r)].score,atol=1e-10)
+    if compare_previous:
+        old=pd.read_csv(Path('artifacts/four_module_network/channel_population_decoding_10seeds')/f'seed_{seed}'/'scores.csv')
+        new=pd.DataFrame(rows)
+        for r in REGIONS:
+            np.testing.assert_allclose(new[(new.path=='intact')&(new.region==r)].score,old[(old.path=='intact')&(old.region==r)].score,atol=1e-10)
     (folder/'checks.json').write_text(json.dumps(dict(identity_autonomous_exact=True,autonomous_motor_control=True,checkpoint_sha256=hashlib.sha256(ck.read_bytes()).hexdigest(),episodes=episodes,seconds=time.time()-started),indent=2))
 
 def summarize():

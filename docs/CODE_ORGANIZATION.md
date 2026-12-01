@@ -12,6 +12,8 @@ Each network has one model implementation and a set of figure/analysis entry poi
 | `<network>/appendix/` | Public entry points for supporting analyses |
 | `<network>/_support/` | Shared evaluation, fitting, statistics, and plotting implementations |
 | `<network>/sections.json` | Machine-readable entry-point metadata |
+| `reproduction/` | From-scratch dependency graph, isolated stages, training, analysis, and figure assembly |
+| `reproduction/assets/` | Standalone appendix schematic sources |
 | `scripts/` | Figure assembly, typography, and standalone schematic source |
 | `tests/` | Timing, configuration, local-learning, analysis, and regression checks |
 

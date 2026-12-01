@@ -63,7 +63,7 @@ def sample_tuning(H, pos, mask, cfg):
 
 # Load weights from source; write all derived files to out_dir.
 # Fitting laps determine selection/order; different laps supply displayed values.
-def main(source=RESULTS, out_dir=ARTIFACTS / "figure5a_d"):
+def main(source=RESULTS, out_dir=ARTIFACTS / "figure5a_d", episodes=None, minimum_updates=1200):
     global m
     source = Path(source).resolve()
     out = Path(out_dir).resolve()
@@ -85,7 +85,9 @@ def main(source=RESULTS, out_dir=ARTIFACTS / "figure5a_d"):
     cfg = m.config_from_checkpoint(checkpoint)
     assert tuple(cfg.visual_horizons) == (1, 5, 12, 24)
     assert m._cache_matches(checkpoint, cfg), "Incompatible checkpoint"
-    assert cfg.updates >= 1200, "Expected a fully trained checkpoint"
+    assert cfg.updates >= minimum_updates, "Expected a fully trained checkpoint"
+    if episodes is not None:
+        cfg.eval_episodes = episodes
     m.DEVICE = torch.device("cpu")
     torch.set_num_threads(2)
     m.set_seed(cfg.seed)

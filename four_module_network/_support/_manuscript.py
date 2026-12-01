@@ -80,8 +80,9 @@ class Sources:
 def seed_interval(values, seed=4618):
     """Equal-weight mean and pointwise 95% bootstrap CI; bounded peak memory."""
     values = np.asarray(values)
-    assert values.shape[0] == 10 and np.isfinite(values).all()
-    draws = np.random.default_rng(seed).integers(10, size=(10000, 10))
+    assert values.shape[0] >= 2
+    n = values.shape[0]
+    draws = np.random.default_rng(seed).integers(n, size=(10000, n))
     boot = np.concatenate([values[d].mean(1) for d in np.array_split(draws, 40)])
     lo, hi = np.quantile(boot, [0.025, 0.975], axis=0)
     return values.mean(0), lo, hi

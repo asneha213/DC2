@@ -1,0 +1,73 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\newcommand{\DCtwo}{\ensuremath{\mathrm{DC}^{2}}}
+\begin{document}
+\definecolor{twosens}{HTML}{24648A}
+\definecolor{twomotor}{HTML}{B87127}
+\definecolor{twoloss}{HTML}{C53A3A}
+\begin{tikzpicture}[y=1.18cm,
+ font=\sffamily\fontsize{10.3}{11.4}\selectfont,>={Stealth[length=2mm]},
+ flow/.style={->,line width=0.944pt,draw=black!80},
+ train/.style={flow,dashed,draw=twoloss},
+ box/.style={draw=black!80,rounded corners=3pt,line width=0.850pt,align=center,inner sep=5pt,minimum height=11.80mm},
+ note/.style={font=\sffamily\fontsize{8.7}{9.8}\selectfont,align=center,text=black!80}]
+
+\node[font=\sffamily\bfseries,anchor=west] at (0,3) {MOTOR: choose a command and learn from delayed tracking feedback};
+\node[box,draw=twosens,fill=twosens!9,text width=30mm] (msg) at (1.65,0)
+ {\textbf{Sensory predictions}\\$\hat{\mathbf{s}}^A_{t-2}$\\\fontsize{8.7}{9.8}\selectfont 22 features; 2-step delay\\Detached from sensory GRU};
+\node[box,draw=twomotor,fill=twomotor!11,minimum width=25mm,minimum height=37.76mm] (gru) at (5,0) {};
+\node[font=\sffamily\bfseries,text=twomotor] at (5,1.2) {Motor GRU};
+\node[note] at (5,0.85) {64 hidden units};
+\foreach \xx/\yy/\nn in {-.7/.25/a,0/.45/b,.7/.25/c,-.7/-.45/d,0/-.65/e,.7/-.45/f}
+ \node[circle,draw=twomotor,fill=white,minimum size=3mm,inner sep=0pt] (g\nn) at ({5+\xx},{0+\yy}) {};
+\foreach \u/\v in {a/b,b/c,a/d,b/e,c/f,d/e,e/f,a/e,d/b,b/f}
+ \draw[->,twomotor!65,line width=0.850pt] (g\u) -- (g\v);
+\draw[flow,draw=twomotor,rounded corners=2pt] (5.75,-0.95) -- (5.75,-1.3) -- (4.25,-1.3) -- (4.25,-0.95);
+\node[note,fill=twomotor!11,inner sep=1pt] at (5,-1.3) {$h^{B}_{t-1}\!\to h^{B}_t$};
+
+\draw[flow] (msg.east) -- (gru.west);
+% Schematic samples of the 64 inputs connect directly to one linear output.
+% No hidden layer or nonlinear activation is implied by these head cartoons.
+\foreach \head/\yy/\title/\out in {actor/1/Actor/\mu_t,critic/-1/Critic/V_t} {
+ \node[box,draw=twomotor,fill=twomotor!9,minimum width=27.5mm,minimum height=20.06mm]
+  (\head) at (8.3,\yy) {};
+ \node[font=\sffamily\bfseries\fontsize{10.3}{11.4}\selectfont,text=twomotor] at (8.3,{\yy+.60}) {\title};
+ \foreach \dy in {-.28,0,.28} {
+  \draw[->,draw=twomotor!65,line width=0.850pt,>={Stealth[length=1.2mm]}]
+    (7.78,{\yy+\dy}) -- (8.62,\yy);
+  \draw[draw=twomotor,fill=white,line width=0.850pt] (7.7,{\yy+\dy}) circle (.08);
+ }
+ \draw[draw=twomotor,fill=white,line width=0.944pt] (8.74,\yy) circle (.12);
+ \node[font=\sffamily\fontsize{8.7}{9.8}\selectfont,anchor=west,inner sep=2pt] at (8.88,\yy) {$\out$};
+ \node[note] at (8.3,{\yy-.59}) {$64\to1$; linear + bias};
+}
+\draw[flow] (gru.east) -- ++(.35,0) |- (actor.west);
+\draw[flow] (gru.east) -- ++(.35,0) |- (critic.west);
+\node[box,draw=twomotor,text width=29mm] (sample) at (11.8,1)
+ {$z_t\sim\mathcal N(\mu_t,\sigma_B^2)$\\$y_t=\tanh(z_t)$\\\fontsize{8.7}{9.8}\selectfont Nominal command};
+\node[box,draw=twomotor,fill=twomotor!9,text width=28mm] (actual) at (15.6,1)
+ {\textbf{Bounded probe}\\$y_t\longrightarrow u_t$\\\fontsize{8.7}{9.8}\selectfont Actual issued command};
+\draw[flow] (actor.east) -- (sample.west);
+\draw[flow] (sample.east) -- (actual.west);
+\node[box,text width=28mm] (plant) at (15.6,-1.15)
+ {\textbf{Physical dynamics}\\\fontsize{8.7}{9.8}\selectfont $u_t$ first changes $x_{t+11}$};
+\draw[flow] (actual.south) -- (plant.north);
+\draw[flow,draw=twomotor,rounded corners=3pt] (actual.north) -- (15.6,2.15) -- (11.8,2.15);
+\node[note,anchor=east,text=twomotor] at (11.75,2.15) {To sensory: copy of $u_t$ arrives at $t+2$};
+\node[font=\sffamily\bfseries,anchor=west,text=twoloss] at (0,-2.5) {Local motor training};
+\node[box,draw=twoloss,text width=49mm] (reward) at (2.6,-3.8)
+ {\textbf{Experienced reinforcement}\\$-(x_{t-5}-x^*_{t-5})^2$\\$-\,0.03u_t^2-0.015(u_t-u_{t-1})^2$\\\fontsize{8.7}{9.8}\selectfont Delayed tracking + local control costs};
+\node[box,draw=twoloss,fill=twoloss!9,text width=50mm] (ppo) at (9,-3.8)
+ {\textbf{Recurrent PPO objective}\\\fontsize{8.7}{9.8}\selectfont Clipped policy loss + $0.5$ value loss\\$-\,0.002$ entropy; GAE returns\\32-step sequences; 4 epochs};
+\draw[flow,draw=twoloss] (reward.east) -- (ppo.west);
+\draw[flow] (critic.south) -- (ppo.north -| 8.3,0);
+\draw[flow,rounded corners=3pt] (sample.south) -- (11.8,-3.8) -- (ppo.east);
+\draw[train,rounded corners=3pt] (ppo.south) -- (9,-5.15) -- (5.8,-5.15) -- (5.8,-1.95) -- (5,-1.95) -- (gru.south);
+\draw[train,rounded corners=3pt] (ppo.north -| 10,0) -- (10,0) -- (8.3,0) -- (actor.south);
+\draw[train] (ppo.north -| 9.2,0) -- (critic.south -| 9.2,0);
+\node[note,text width=36mm] at (15.2,-3.8) {PPO trains the motor GRU, actor, critic, and policy variance.\\[4pt]Sensory weights stay fixed during motor updates.};
+\node[note,anchor=west] at (0,-5.65) {Solid arrows: signals and loss inputs. Dashed red arrows: parameters updated by the motor objective.};
+\node[note,anchor=west] at (0,-6.1) {Tracking feedback starts at $t=5$. At evaluation, $y_t=\tanh(\mu_t)$; task perturbations and process noise remain.};
+\end{tikzpicture}
+\end{document}

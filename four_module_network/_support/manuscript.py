@@ -43,9 +43,9 @@ def figure4(out, sources):
         ax.plot(x, mean, color=color, label=label, lw=1.7)
         ax.fill_between(x, lo, hi, color=color, alpha=0.18)
 
-    x = np.arange(1, 1601)
+    x = np.sort(history[history.seed == SEEDS[0]]["update"].unique())
     histories = [history[history.seed == seed].sort_values("update") for seed in SEEDS]
-    assert all(len(h) == 1600 for h in histories)
+    assert all(len(h) == len(x) for h in histories)
     curve(
         axes[0],
         x,
@@ -138,18 +138,21 @@ def figure5(out, sources):
     names = sources.json(EXAMPLE / "fits/encoding/methods.json")["features"]
     summary = sources.table(CURRENT / "figure5/summary.csv")
     scores = sources.table(CURRENT / "figure5/seed_scores.csv")
-    assert set(summary.n_seeds) == {10} and set(scores.seed) == set(SEEDS)
+    assert set(scores.seed) == set(SEEDS)
     fig = plt.figure(figsize=(16, 19.6))
     # Absolute row positions preserve space for the experimental vector panel.
     for j, region in enumerate(REGIONS):
         ax = fig.add_axes([0.06 + j * 0.222, 0.83, 0.17, 0.135])
-        values = spatial[f"{region}_display_percent"]
+        values = spatial.get(f"{region}_display_percent", np.empty((0, 40)))
         n = len(values)
+        if n == 0:
+            ax.text(.5,.5,"No reliable units",ha="center",transform=ax.transAxes)
+            values = np.full((1, 40), np.nan)
         im = ax.imshow(
             values,
             origin="lower",
             aspect="auto",
-            extent=[0, 100, 0, n],
+            extent=[0, 100, 0, max(n, 1)],
             vmin=70,
             vmax=100,
             cmap="gray_r",
@@ -226,7 +229,7 @@ def figure5(out, sources):
     alpha, mag, keep, regions = [
         encoding[k] for k in ("alpha", "magnitude", "keep", "regions")
     ]
-    limit = np.max(abs(alpha[keep]))
+    limit = np.max(abs(alpha[keep])) if keep.any() else 1.0
     encoding_axes = []
     for j, region in enumerate(REGIONS):
         ax = fig.add_axes([0.06 + j * 0.222, 0.375, 0.16, 0.165])
@@ -234,7 +237,7 @@ def figure5(out, sources):
         ids = np.flatnonzero((regions == region) & keep)
         ids = ids[np.lexsort((alpha[ids].sum(1), np.argmax(mag[ids], axis=1)))]
         im = ax.imshow(
-            alpha[ids],
+            alpha[ids] if len(ids) else np.full((1, alpha.shape[1]), np.nan),
             aspect="auto",
             cmap="bwr",
             vmin=-limit,

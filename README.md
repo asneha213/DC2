@@ -10,8 +10,9 @@ The [GitHub repository](https://github.com/asneha213/DC2) is named `DC2`; Python
 
 This repository distributes code and configuration. Checkpoints, numerical result
 archives, manuscript LaTeX, and generated manuscript PDFs are not included.
-The guides identify required inputs and which steps require separately obtained
-archives.
+The end-to-end pipelines below generate model checkpoints and numerical results
+from scratch; no result archive is required. Static schematics and the attributed
+experimental comparison in Figure 5b are packaged assets.
 
 ## Setup
 
@@ -27,10 +28,63 @@ python -m pip install -e '.[dev]'
 
 ## Figure pipelines
 
-Run the scripts below in order. Exact commands and arguments:
-[Figures 2–3](two_module_network/README.md) ·
-[Figures 4–6](four_module_network/README.md).
-Run package scripts with `python -m package.folder.script_name` (omit `.py`).
+The supported from-scratch entry point trains every required model, evaluates it,
+fits readouts, runs interventions, and assembles the requested figures:
+
+```sh
+# Install TeX Live or MacTeX with pdflatex, standalone, and TikZ for schematics.
+python -m reproduction run --out artifacts/reproduction --appendix --workers 2
+```
+
+Run each figure independently, including its entire training and analysis pipeline:
+
+```sh
+# Figure 1 — schematic; no training required
+python -m reproduction run --figures 1 --out artifacts/reproduce_figure1
+
+# Figure 2 — train tracking models, evaluate, and plot
+python -m reproduction run --figures 2 --out artifacts/reproduce_figure2
+
+# Figure 3 — train tracking models, decode, run interventions, and plot
+python -m reproduction run --figures 3 --out artifacts/reproduce_figure3
+
+# Figure 4 — train navigation models, evaluate, and plot
+python -m reproduction run --figures 4 --out artifacts/reproduce_figure4
+
+# Figure 5 — train navigation models, fit representation analyses, and plot
+python -m reproduction run --figures 5 --out artifacts/reproduce_figure5
+
+# Figure 6 — train navigation models, run silencing and BOLD analyses, and plot
+python -m reproduction run --figures 6 --out artifacts/reproduce_figure6
+```
+
+These commands use the full manuscript training settings and run offline once
+Python dependencies are installed. Figure 1 requires LaTeX. Each fresh output
+directory starts from scratch; final figures are saved in its `figures/` subfolder.
+Figure 5b retains the packaged experimental comparison; all model-derived panels
+are regenerated. Separate output directories train independent copies of shared
+cohorts. To reuse models across figures, use one output directory, or request
+several figures together with `--figures 2 3`.
+
+Dependencies are automatic: Figure 5 trains its navigation cohort; Figure 6 trains
+all thirty networks needed for BOLD and reuses ten for the channel interventions.
+Reusing the same output directory skips completed, checksum-verified stages.
+
+```sh
+# Inspect the full dependency plan without running anything.
+python -m reproduction plan --out artifacts/reproduction --appendix
+# Exercise training, analysis, and plotting with reduced training and cohorts.
+python -m reproduction run --out artifacts/reproduction-smoke --profile smoke --appendix --workers 2
+```
+
+Smoke figures are visibly marked and are **not manuscript results**. Full training
+is a substantial computation. Increase `--workers` only if memory permits; each
+worker runs an independent seed with one CPU compute thread.
+
+See [the complete reproduction guide](docs/REPRODUCIBILITY.md) for one command per
+figure, output filenames, settings, restart behavior, and the experimental-panel
+exception. Existing section scripts below remain useful for individual analyses;
+some use historical default paths. Use `reproduction` for a fresh checkout.
 
 ### Figure 1
 

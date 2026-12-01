@@ -30,7 +30,7 @@ def run_seed(seed):
         contextlib.redirect_stdout(log),
         threadpool_limits(limits=1),
     ):
-        checkpoint = landmark.SOURCE / f"seed_{seed}/update_1600/checkpoint.pt"
+        checkpoint = landmark.SOURCE / f"seed_{seed}/update_{landmark.UPDATES}/checkpoint.pt"
         identity = dict(
             seed=seed,
             checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),

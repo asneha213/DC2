@@ -1,0 +1,223 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\newcommand{\DCtwo}{\ensuremath{\mathrm{DC}^{2}}}
+\begin{document}
+\definecolor{visblue}{HTML}{24648A}
+\definecolor{hpcpurple}{HTML}{76539A}
+\definecolor{motororange}{HTML}{B87127}
+\definecolor{lossgreen}{HTML}{387A61}
+\definecolor{learningred}{HTML}{C53A3A}
+
+\begin{tikzpicture}[y=1.18cm,
+  font=\sffamily\fontsize{10.3}{11.4}\selectfont,
+  >={Stealth[length=2mm]},
+  flow/.style={->,line width=0.885pt,draw=black!80},
+  train/.style={flow,dashed,draw=learningred},
+  box/.style={draw=black!80,rounded corners=2pt,line width=0.850pt,
+    align=center,minimum height=11.80mm,inner sep=5pt},
+  input/.style={box,text width=30mm},
+  output/.style={box,text width=18mm,minimum height=7.08mm,inner sep=3pt,
+    font=\sffamily\fontsize{8.7}{9.8}\selectfont,draw=visblue,fill=visblue!9},
+  note/.style={font=\sffamily\fontsize{8.7}{9.8}\selectfont,align=center,text=black!80}
+]
+% Cartoon inputs: icons illustrate signal meaning, not raw model inputs.
+\node[font=\sffamily\bfseries,anchor=west] at (-2.7,3.2)
+  {VIS: sensory prediction and outgoing communication};
+\foreach \name/\y/\col in {sens/2.25/visblue,motor/.75/motororange,
+  context/-.75/hpcpurple}
+  \node[box,draw=\col,fill=\col!9,minimum width=45mm,
+    minimum height=16.52mm] (\name) at (-.45,\y) {};
+\node[anchor=west,align=left,text width=31mm,inner sep=0pt,font=\sffamily\fontsize{9.8}{11.0}\selectfont] at (-1.25,2.25)
+  {\textbf{Visual observation}\\$\mathbf{s}_t$: 34 features\\\fontsize{8.7}{9.8}\selectfont 3-step sensory delay};
+\node[anchor=west,align=left,text width=31mm,inner sep=0pt,font=\sffamily\fontsize{9.8}{11.0}\selectfont] at (-1.25,.75)
+  {\textbf{Motor command}\\$a_{t-3}$: 1 feature\\\fontsize{8.7}{9.8}\selectfont 2 queue steps + 1 rollout step};
+\node[anchor=west,align=left,text width=31mm,inner sep=0pt,font=\sffamily\fontsize{9.8}{11.0}\selectfont] at (-1.25,-.75)
+  {\textbf{HPC context}\\$\mathbf{c}^{H\to V}_t$: 24 features\\\fontsize{8.7}{9.8}\selectfont 4-step delay};
+
+% A tiny view of landmarks along a track.
+\begin{scope}[shift={(-1.9,2.25)}]
+  \draw[visblue,fill=white,rounded corners=1pt] (-.52,-.4) rectangle (.52,.4);
+  \draw[visblue!40] (-.48,-.28) -- (.48,-.28);
+  \fill[visblue!55] (-.38,-.27) rectangle (-.2,.1);
+  \fill[visblue!85] (.1,-.27) -- (.26,.24) -- (.42,-.27) -- cycle;
+  \fill[motororange!70] (-.04,.23) circle (.07);
+\end{scope}
+% Steering wheel plus an outgoing command arrow.
+\begin{scope}[shift={(-1.9,.75)},draw=motororange]
+  \draw[line width=1.180pt] (0,0) circle (.31);
+  \draw[line width=0.944pt] (0,0) -- (90:.31) (0,0) -- (210:.31) (0,0) -- (330:.31);
+  \fill[motororange] (0,0) circle (.05);
+  \draw[->,line width=1.180pt] (-.37,.25) arc[start angle=145,end angle=35,radius=.45];
+\end{scope}
+% A compact contextual network, with an outgoing message.
+\begin{scope}[shift={(-1.9,-.75)}]
+  \draw[hpcpurple!60] (-.36,.18) -- (0,.35) -- (.3,.12) -- (.23,-.25)
+    -- (-.23,-.28) -- (-.36,.18) -- (.23,-.25) (0,.35) -- (-.23,-.28);
+  \foreach \x/\y in {-.36/.18,0/.35,.3/.12,.23/-.25,-.23/-.28}
+    \draw[hpcpurple,fill=white] (\x,\y) circle (.075);
+  \draw[->,hpcpurple,line width=0.944pt] (.35,0) -- (.58,0);
+\end{scope}
+% Concatenation, recurrence, and a single shared prediction head.
+\node[box,fill=black!7,minimum width=7mm,minimum height=64.90mm,
+  inner sep=2pt] (cat) at (2.8,0) {\rotatebox{90}{Concatenate: 59 features}};
+\foreach \name/\offset in {sens/2.25,motor/.75,context/-.75}
+  \draw[flow] (\name.east) -- ($(cat.west)+(0,\offset)$);
+% Pictorial recurrent population, matching the style of paper Figure 2.
+\node[box,draw=visblue,fill=visblue!8,minimum width=25mm,
+  minimum height=42.48mm] (gru) at (5,0) {};
+\node[font=\sffamily\bfseries,text=visblue] at (5,1.4) {VIS GRU};
+\node[note,text=visblue] at (5,1.05) {72 hidden units};
+\tikzset{neuron/.style={circle,draw=visblue,fill=white,
+  line width=0.944pt,minimum size=3.2mm,inner sep=0pt}}
+\foreach \name/\x/\y in {a/4.25/.45,b/5/.65,c/5.75/.45,
+  d/4.25/-.45,e/5/-.65,f/5.75/-.45}
+  \node[neuron] (g\name) at (\x,\y) {};
+\foreach \u/\v in {a/b,b/c,a/d,b/e,c/f,d/e,e/f,a/e,d/b,b/f,e/c}
+  \draw[->,visblue!65,line width=0.850pt,>={Stealth[length=1.3mm]}]
+    (g\u) -- (g\v);
+\draw[flow,draw=visblue,rounded corners=3pt]
+  (5.75,-1) -- (5.75,-1.45) -- (4.25,-1.45) -- (4.25,-1);
+\node[note,text=visblue,fill=visblue!8,inner sep=1pt] at (5,-1.45)
+  {$\mathbf{h}^{V}_{t-1}\!\to\mathbf{h}^{V}_{t}$};
+\draw[flow] (cat.east) -- (gru.west);
+
+% A fully connected two-layer readout. Circles are schematic samples of
+% the populations, not a literal count of neurons or a GRU gate diagram.
+\node[minimum width=15mm,minimum height=42.48mm] (hidden) at (7.7,0) {};
+\node[minimum width=15mm,minimum height=42.48mm] (linear) at (10.05,0) {};
+\begin{scope}[on background layer]
+  \node[box,draw=visblue!45,fill=visblue!7,fit=(hidden)(linear),
+    inner xsep=3mm,inner ysep=2mm] (head) {};
+\end{scope}
+\node[font=\sffamily\bfseries,text=visblue,above=2mm of head]
+  {Shared prediction head};
+\node[note,text=visblue] at (7.7,1.5) {Dense + $\tanh$\\72 units};
+\node[note,text=visblue] at (10.05,1.5) {Linear\\136 units};
+\foreach \i/\y in {1/.8,2/.4,3/0,4/-.4,5/-.8} {
+  \node[neuron] (h\i) at (7.7,\y) {};
+  \node[neuron] (o\i) at (10.05,\y) {};
+}
+\begin{scope}[on background layer]
+  \foreach \i in {1,...,5}
+    \foreach \j in {1,...,5}
+      \draw[visblue!30,line width=0.850pt] (h\i) -- (o\j);
+\end{scope}
+% Activation glyphs: a saturating tanh and a linear readout.
+\begin{scope}[shift={(7.7,-1.4)}]
+  \draw[black!30,line width=0.850pt] (-.58,0) -- (.58,0);
+  \draw[black!30,line width=0.850pt] (0,-.28) -- (0,.28);
+  \draw[visblue,line width=1.298pt,domain=-.55:.55,samples=40]
+    plot (\x,{.23*tanh(5*\x)});
+\end{scope}
+\begin{scope}[shift={(10.05,-1.4)}]
+  \draw[black!30,line width=0.850pt] (-.58,0) -- (.58,0);
+  \draw[black!30,line width=0.850pt] (0,-.28) -- (0,.28);
+  \draw[visblue,line width=1.298pt] (-.48,-.24) -- (.48,.24);
+\end{scope}
+\draw[flow] (gru.east) -- (h3.west);
+\node[note,above] at (6.85,0) {$\mathbf{h}^{V}_t$};
+
+
+% All horizons are emitted together, not autoregressively.
+\node[output] (p1) at (13.1,1.2) {$\widehat{\mathbf{s}}_{t+1\mid t}$\quad 34-D};
+\node[output] (p5) at (13.1,.4) {$\widehat{\mathbf{s}}_{t+5\mid t}$\quad 34-D};
+\node[output] (p12) at (13.1,-.4) {$\widehat{\mathbf{s}}_{t+12\mid t}$\quad 34-D};
+\node[output] (p24) at (13.1,-1.2) {$\widehat{\mathbf{s}}_{t+24\mid t}$\quad 34-D};
+\coordinate (split) at (11.65,0);
+\draw[flow,-] (o3.east) -- (split);
+\draw[black!65,line width=0.885pt] (11.65,-1.2) -- (11.65,1.2);
+\foreach \pred in {p1,p5,p12,p24}
+  \draw[flow] (split |- \pred.west) -- (\pred.west);
+\node[note,text=visblue] at (13.1,1.95) {Four future horizons\\$k\in\{1,5,12,24\}$};
+
+% Compact local learning loop: recorded sensory stream -> target -> loss.
+\node[font=\sffamily\bfseries\fontsize{10.3}{11.4}\selectfont,anchor=west,text=learningred] at (-2.5,-3.05)
+  {Local sensory-prediction training};
+\foreach \x in {-1.75,-.65,.45} {
+  \foreach \i/\shade in {0/25,1/65,2/40,3/85,4/55}
+    \fill[learningred!\shade] (\x+.12*\i,-4.15) rectangle ++(.12,.4);
+}
+\draw[flow] (-1.9,-4.35) -- (1.4,-4.35);
+\node[note] at (-.25,-4.8)
+  {Observed future 34-D features\\$\mathbf{s}_{t+1},\mathbf{s}_{t+5},\mathbf{s}_{t+12},\mathbf{s}_{t+24}$};
+\node[box,draw=learningred,fill=learningred!8,text width=59mm,
+  minimum height=15.34mm] (targets) at (6.1,-4.1)
+  {\textbf{Match each prediction to its future observation}\\[3pt]
+   $\widehat{\mathbf{s}}_{t+k\mid t}\;\longleftrightarrow\;\mathbf{s}_{t+k}$,
+   $\quad k\in\{1,5,12,24\}$};
+\draw[flow,draw=learningred] (1.5,-4.1) -- (targets.west);
+\node[note] at (6.1,-5.15)
+  {Use only time--horizon pairs available within each session.};
+\node[box,draw=learningred,fill=learningred!8,text width=31mm,
+  minimum height=15.34mm] (loss) at (12.7,-4.1)
+  {\textbf{Mean squared error}\\[3pt]
+   $\displaystyle\frac{1}{34}\big\|\widehat{\mathbf{s}}_{t+k\mid t}-
+     \mathbf{s}_{t+k}\big\|_2^2$};
+\draw[flow,draw=learningred] (targets.east) -- (loss.west);
+\draw[visblue!65,line width=0.850pt] (14.35,1.2) -- (14.35,-1.2);
+\foreach \pred in {p1,p5,p12,p24}
+  \draw[visblue!65,line width=0.850pt] (\pred.east) -- (14.35,0 |- \pred.east);
+\draw[flow,draw=visblue,rounded corners=3pt] (14.35,-1.2)
+  -- (14.35,-2.85) -- (12.7,-2.85) -- (loss.north);
+% Error trains local dynamics and readout; outgoing heads use receiver losses.
+\draw[train,rounded corners=3pt] (loss.north west) -- (11,-2.4)
+  -- (5,-2.4) -- (gru.south);
+\draw[train,rounded corners=3pt] (5,-2.4) -- (8.85,-2.4) -- (head.south);
+\node[note,text=learningred,fill=white,inner sep=2pt] at (7.6,-5.55)
+  {Backpropagation through time updates VIS GRU + sensory-prediction head};
+
+% Communication branches directly from the recurrent state.
+\node[box,draw=hpcpurple,fill=hpcpurple!8,font=\sffamily\fontsize{8.7}{9.8}\selectfont] (stateport) at (0,-5.95)
+  {State $\mathbf h_t^{V}$ from GRU above};
+\draw[hpcpurple,line width=0.885pt] (stateport.east) -- (12.7,-5.95);
+\node[note,text width=40mm,align=left,anchor=west] at (-2.5,-7.5)
+  {\textbf{Outgoing communication}\\[3pt]
+   Independent message networks.\\
+   Receiver losses train these heads;\\
+   gradients stop at VIS dynamics.};
+
+% Schematic samples of the input, hidden, and output populations.
+\foreach \x/\name/\col/\dest/\delay/\nin/\nhid/\nout in {
+  4/visout/hpcpurple/HPC/4/72/36/24,
+  8.35/bgout/lossgreen/BG/3/72/36/8,
+  12.7/motorout/motororange/MOTOR/3/72/72/136} {
+  \node[box,draw=\col,fill=\col!9,minimum width=37mm,
+    minimum height=43.66mm] (\name) at (\x,-8.05) {};
+  \draw[flow,draw=hpcpurple] (\x,-5.95) -- (\name.north);
+  \node[font=\sffamily\fontsize{9.8}{11.0}\selectfont,text=\col] at (\x,-6.5)
+    {\textbf{To \dest}\quad\fontsize{8.7}{9.8}\selectfont\delay-step delay};
+  \begin{scope}[shift={(\x,-7.25)}]
+    \foreach \i in {-1,0,1}
+      \foreach \j in {-1,0,1} {
+        \draw[\col!35,line width=0.850pt] (-1,.3*\i) -- (0,.3*\j);
+        \draw[\col!35,line width=0.850pt] (0,.3*\i) -- (1,.3*\j);
+      }
+    \foreach \xx in {-1,0,1}
+      \foreach \yy in {-.3,0,.3}
+        \draw[\col,fill=white,line width=0.850pt] (\xx,\yy) circle (.075);
+    \node[note,text=\col] at (-1,-.63) {\nin-D\\input};
+    \node[note,text=\col] at (0,-.63) {\nhid\\$\tanh$};
+    \node[note,text=\col] at (1,-.63) {\nout\\outputs};
+    \draw[\col!30,line width=0.850pt] (-.3,-1.1) -- (.3,-1.1);
+    \draw[\col,line width=1.062pt,domain=-.3:.3,samples=25]
+      plot (\x,{-.0-1.1+.12*tanh(8*\x)});
+  \end{scope}
+}
+\node[note,text width=35mm] at (4,-9.05)
+  {State $\to$ context\\24-D $\tanh$; sensory slots zeroed};
+\node[note,text width=35mm] at (8.35,-9.05)
+  {8-D $\tanh$ message\\+ relayed reward/outcome signals};
+\node[note,text width=35mm] at (12.7,-9.05)
+  {136-D linear PPO message\\Separate from sensory predictions};
+\foreach \x/\name in {4/visout,8.35/bgout,12.7/motorout}
+  \draw[train] (\x,-10.0) -- (\name.south);
+\node[note,text width=37mm] at (4,-10.35)
+  {HPC successor-prediction loss};
+\node[note,text width=37mm] at (8.35,-10.35) {BG reward-prediction loss};
+\node[note,text width=37mm] at (12.7,-10.35) {MOTOR policy objective};
+\node[note,anchor=north west,align=left] at (-2.5,-10.9)
+  {Local prediction loss is averaged over valid pairs and sessions. No position, wheel gain, or delay estimates are supplied.\\
+   HPC uses learned 24-D context; 12 fixed sensory slots are zeroed (features retained only as teaching targets). Receiver gradients stop at VIS dynamics.};
+\end{tikzpicture}
+\end{document}

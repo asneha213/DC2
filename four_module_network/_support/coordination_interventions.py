@@ -162,8 +162,11 @@ def collect(m, nets, c, path=None, mode=None, donor=None, record=False, pulse_ti
     return ev, frame, aux, traces
 
 
+SOURCE = ROOT / "artifacts/hpc_learned_only_delay1_sensory3_bg_unmasked_updates1600"
+UPDATES = 1600
+
 def load(seed, episodes):
-    checkpoint = ROOT / f'artifacts/hpc_learned_only_delay1_sensory3_bg_unmasked_updates1600/seed_{seed}/update_1600/checkpoint.pt'
+    checkpoint = SOURCE / f'seed_{seed}/update_{UPDATES}/checkpoint.pt'
     ck = torch.load(checkpoint, map_location='cpu', weights_only=False)
     m = training_runtime('learned_only')
     m.DEVICE = torch.device('cpu')

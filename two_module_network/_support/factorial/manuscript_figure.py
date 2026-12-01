@@ -176,7 +176,9 @@ def main(argv=None):
     ax.plot(
         [0, 0, 1, 1], [ymax - 0.002, ymax, ymax, ymax - 0.002], color="black", lw=0.8
     )
-    ax.text(0.5, ymax, "*", ha="center", va="bottom")
+    from scipy.stats import ttest_rel
+    p_acute = ttest_rel(values[:, 1], values[:, 0]).pvalue
+    ax.text(0.5, ymax, "*" if p_acute < .05 else "ns", ha="center", va="bottom")
     ax.set_ylim(top=ymax + 0.01)
     for index, letter in enumerate("cdef"):
         pos = grid[index].get_position(fig)

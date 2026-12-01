@@ -1,0 +1,65 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\newcommand{\DCtwo}{\ensuremath{\mathrm{DC}^{2}}}
+\begin{document}
+\definecolor{twosens}{HTML}{24648A}
+\definecolor{twomotor}{HTML}{B87127}
+\definecolor{twoloss}{HTML}{C53A3A}
+\begin{tikzpicture}[y=1.18cm,
+ font=\sffamily\fontsize{10.3}{11.4}\selectfont,>={Stealth[length=2mm]},
+ flow/.style={->,line width=0.944pt,draw=black!80},
+ train/.style={flow,dashed,draw=twoloss},
+ box/.style={draw=black!80,rounded corners=3pt,line width=0.850pt,align=center,inner sep=5pt,minimum height=11.80mm},
+ note/.style={font=\sffamily\fontsize{8.7}{9.8}\selectfont,align=center,text=black!80}]
+
+\node[font=\sffamily\bfseries,anchor=west] at (0,2.65) {SENSORY: predict future observations and communicate them};
+\node[box,draw=twosens,fill=twosens!9,text width=33mm] (obs) at (1.8,.95)
+ {\textbf{Delayed\\observation}\\$x_{t-3},\;x^*_{t-3}$\\\fontsize{8.7}{9.8}\selectfont Physical state + target};
+\node[box,draw=twomotor,fill=twomotor!9,text width=33mm] (ec) at (1.8,-.95)
+ {\textbf{Efference copy}\\$u_{t-2}$\\\fontsize{8.7}{9.8}\selectfont Actual perturbed command};
+\node[box,fill=black!7,minimum width=6mm,minimum height=38.94mm] (cat) at (4.2,0) {\rotatebox{90}{3 input features}};
+\draw[flow] (obs.east) -- (cat.west |- obs.east);
+\draw[flow,draw=twomotor] (ec.east) -- (cat.west |- ec.east);
+\node[box,draw=twosens,fill=twosens!11,minimum width=25mm,minimum height=37.76mm] (gru) at (6.25,0) {};
+\node[font=\sffamily\bfseries,text=twosens] at (6.25,1.2) {Sensory GRU};
+\node[note] at (6.25,0.85) {64 hidden units};
+\foreach \xx/\yy/\nn in {-.7/.25/a,0/.45/b,.7/.25/c,-.7/-.45/d,0/-.65/e,.7/-.45/f}
+ \node[circle,draw=twosens,fill=white,minimum size=3mm,inner sep=0pt] (g\nn) at ({6.25+\xx},{0+\yy}) {};
+\foreach \u/\v in {a/b,b/c,a/d,b/e,c/f,d/e,e/f,a/e,d/b,b/f}
+ \draw[->,twosens!65,line width=0.850pt] (g\u) -- (g\v);
+\draw[flow,draw=twosens,rounded corners=2pt] (7.0,-0.95) -- (7.0,-1.3) -- (5.5,-1.3) -- (5.5,-0.95);
+\node[note,fill=twosens!11,inner sep=1pt] at (6.25,-1.3) {$h^{A}_{t-1}\!\to h^{A}_t$};
+
+\draw[flow] (cat.east) -- (gru.west);
+% Schematic input/output populations; a single affine readout, no hidden layer.
+\node[box,draw=twosens,fill=twosens!9,minimum width=29.5mm,minimum height=27.14mm] (head) at (9.65,0) {};
+\node[font=\sffamily\bfseries,text=twosens] at (9.65,.84) {Linear head};
+\foreach \iy in {-.32,0,.32} \foreach \oy in {-.32,0,.32}
+ \draw[->,draw=twosens!50,line width=0.850pt,>={Stealth[length=1.1mm]}]
+ (9.12,\iy) -- (10.18,\oy);
+\foreach \iy in {-.32,0,.32}
+ \draw[draw=twosens,fill=white,line width=0.885pt] (9.03,\iy) circle (.09);
+\foreach \oy in {-.32,0,.32}
+ \draw[draw=twosens,fill=white,line width=0.885pt] (10.27,\oy) circle (.09);
+\node[note] at (9.65,-.70) {$64\to22$; linear + bias};
+\draw[flow] (gru.east) -- (head.west);
+\node[box,draw=twosens,fill=twosens!9,text width=37mm,minimum height=24.78mm] (pred) at (14,0)
+ {\textbf{Future\\observations}\\$\hat{\mathbf{o}}_{t+1|t},\ldots,\hat{\mathbf{o}}_{t+11|t}$\\\fontsize{8.7}{9.8}\selectfont State + target at each horizon};
+\draw[flow] (head.east) -- (pred.west);
+\node[box,draw=twomotor,fill=twomotor!9,text width=37mm] (motor) at (14,-2.3)
+ {\textbf{To motor GRU}\\\fontsize{8.7}{9.8}\selectfont Full 22-D message; 2-step delay};
+\draw[flow] (pred.south) -- node[note,right] {detach} (motor.north);
+\node[font=\sffamily\bfseries,anchor=west,text=twoloss] at (0,-2.55) {Local sensory training};
+\node[box,draw=twoloss,text width=36mm] (targets) at (2,-4)
+ {\textbf{Later observed\\pairs}\\$\mathbf{o}_{t+1},\ldots,\mathbf{o}_{t+11}$\\\fontsize{8.7}{9.8}\selectfont Targets from the sensory stream};
+\node[box,draw=twoloss,fill=twoloss!9,text width=49mm] (loss) at (8,-4)
+ {\textbf{Mean squared prediction error}\\\fontsize{8.7}{9.8}\selectfont 48 episodes $\times$ 117 source times\\$\times$ 11 horizons $\times$ 2 components\\Local loss weight: 0.6};
+\draw[flow,draw=twoloss] (targets.east) -- (loss.west);
+\draw[flow,rounded corners=3pt] (pred.west) -- (11.55,0) -- (11.55,-4) -- (loss.east);
+\draw[train,rounded corners=3pt] (loss.north) -- (8,-2) -- (6.25,-2) -- (gru.south);
+\draw[train,rounded corners=3pt] (loss.north -| 9.65,0) -- (head.south);
+\node[note,anchor=west] at (0,-5.2) {Solid arrows: signals and loss inputs. Dashed red arrows: parameters updated by the local objective.};
+\node[note,anchor=west] at (0,-5.65) {Sensory delay is 3 steps: the last prediction refers to physical time $t+8$. Motor PPO does not train this module.};
+\end{tikzpicture}
+\end{document}

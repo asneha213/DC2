@@ -12,14 +12,15 @@ from four_module_network._support._common import fdr
 
 REGIONS = ["VIS", "HPC", "BG", "MOTOR"]
 COLORS = ["#377eb8", "#8555a5", "#38976d", "#d77f28"]
+SEEDS = list(range(18, 48))
 KEYS = ["proxy", "region", "signal"]
 
 
 def summary(scores):
-    draws = np.random.default_rng(4618).integers(30, size=(10000, 30))
+    draws = np.random.default_rng(4618).integers(len(SEEDS), size=(10000, len(SEEDS)))
     rows = []
     for key, g in scores.groupby(KEYS, sort=False):
-        g = g.set_index("seed").loc[list(range(18, 48))]
+        g = g.set_index("seed").loc[SEEDS]
         v = g.excess.to_numpy()
         lo, hi = np.quantile(v[draws].mean(1), [0.025, 0.975])
         rows.append(
@@ -30,9 +31,9 @@ def summary(scores):
                 ci_high=hi,
                 observed_mean=g.observed.mean(),
                 null_mean=g.null_mean.mean(),
-                null_mean_mcse=np.sqrt(np.sum(g.null_mean_mcse**2)) / 30,
+                null_mean_mcse=np.sqrt(np.sum(g.null_mean_mcse**2)) / len(SEEDS),
                 p=ttest_1samp(v, 0, alternative="greater").pvalue,
-                n_seeds=30,
+                n_seeds=len(SEEDS),
             )
         )
     d = pd.DataFrame(rows)

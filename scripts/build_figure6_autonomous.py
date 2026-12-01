@@ -8,8 +8,13 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import pymupdf
-ROOT=Path(__file__).resolve().parents[1];FIG=ROOT/'paper/brain-wide representations/figures'
-SRC=ROOT/'artifacts/four_module_network/channel_population_autonomous_10seeds/paired_summary_fdr_bh.csv'
+import argparse
+ROOT=Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--data-root',type=Path,default=ROOT/'artifacts/four_module_network')
+parser.add_argument('--out',type=Path,default=ROOT/'paper/brain-wide representations/figures')
+args=parser.parse_args();ART=args.data_root;FIG=args.out;FIG.mkdir(parents=True,exist_ok=True)
+SRC=ART/'channel_population_autonomous_10seeds/paired_summary_fdr_bh.csv'
 s=pd.read_csv(SRC);assert len(s)==196
 paths=['VIS_to_HPC','VIS_to_BG','VIS_to_MOTOR','HPC_to_VIS','HPC_to_BG','HPC_to_MOTOR','BG_to_MOTOR']
 regions=['VIS','HPC','BG','MOTOR'];colors=['#2278b5','#7c3aed','#16803d','#d97706']
@@ -42,7 +47,6 @@ fig.text(.15,.905,'Silenced pathway',fontsize=6.5)
 fig.text(.52,.045,'Held-out decoding score',ha='center',fontsize=6.5)
 fig.savefig(FIG/'figure6a_autonomous.pdf');plt.close(fig)
 # Replot unchanged BOLD statistics at the same typography scale as panel a.
-ART=ROOT/'artifacts/four_module_network'
 bold=pd.read_csv(ART/'bold_normalization_corrected_30seeds/new_bold_summary.csv')
 null=pd.read_csv(ART/'bold_session_permutation_30seeds/summary.csv')
 bold=bold.drop(columns=['p','q']).merge(null[['proxy','region','signal','p','q','null_mean']],on=['proxy','region','signal'],validate='one_to_one')
@@ -87,4 +91,4 @@ with pymupdf.open(FIG/'figure6a_autonomous.pdf') as top,pymupdf.open(FIG/'figure
     doc.save(FIG/'figure6_autonomous_combined.pdf')
     page.get_pixmap(matrix=pymupdf.Matrix(3,3)).save(FIG/'figure6_autonomous_combined.png')
 files=[SRC,ART/'bold_normalization_corrected_30seeds/new_bold_summary.csv',ART/'bold_session_permutation_30seeds/summary.csv',ART/'bold_normalization_corrected_30seeds/new_surprise_summary.csv',ART/'bold_normalization_corrected_30seeds/new_context_summary.csv',Path(__file__)]
-(FIG/'figure6_autonomous_manifest.json').write_text(json.dumps({str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},indent=2))
+(FIG/'figure6_autonomous_manifest.json').write_text(json.dumps({str(p.resolve()):hashlib.sha256(p.read_bytes()).hexdigest() for p in files},indent=2))

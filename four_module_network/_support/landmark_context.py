@@ -89,7 +89,7 @@ def run_seed(seed, *, corrected=True, eval_seed=None, assignment_seed=None):
     assignment_seed = 910000 + seed if assignment_seed is None else assignment_seed
     folder = OUT / f"seed_{seed}"
     folder.mkdir(parents=True, exist_ok=True)
-    ck = base.SOURCE / f"seed_{seed}/update_1600/checkpoint.pt"
+    ck = base.SOURCE / f"seed_{seed}/update_{base.UPDATES}/checkpoint.pt"
     identity = dict(
         checkpoint=hashlib.sha256(ck.read_bytes()).hexdigest(),
         script=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

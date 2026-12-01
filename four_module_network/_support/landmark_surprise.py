@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "artifacts/hpc_learned_only_delay1_sensory3_bg_unmasked_updates1600"
 LEGACY_OUT = ROOT / "artifacts/four_module_network/landmark_surprise_sensory3_30seeds"
 OUT = LEGACY_OUT.with_name(LEGACY_OUT.name + "_centered")
+UPDATES = 1600
 N = 512
 T = 320
 DT = 0.25
@@ -51,9 +52,9 @@ PLAN = dict(
 
 
 def load(seed):
-    ck = SOURCE / f"seed_{seed}/update_1600/checkpoint.pt"
+    ck = SOURCE / f"seed_{seed}/update_{UPDATES}/checkpoint.pt"
     saved = torch.load(ck, map_location="cpu", weights_only=False)
-    assert saved["completed_updates"] == 1600
+    assert saved["completed_updates"] == UPDATES
     net = training_runtime(saved["training_signature"]["hpc_input_ablation"])
     cfg = net.config_from_checkpoint(saved)
     assert net._cache_matches(saved, cfg)
@@ -238,7 +239,7 @@ def run_seed(seed, *, corrected=True, eval_seed=None, assignment_seed=None):
     assignment_seed = 910000 + seed if assignment_seed is None else assignment_seed
     folder = OUT / f"seed_{seed}"
     folder.mkdir(parents=True, exist_ok=True)
-    ck = SOURCE / f"seed_{seed}/update_1600/checkpoint.pt"
+    ck = SOURCE / f"seed_{seed}/update_{UPDATES}/checkpoint.pt"
     identity = dict(
         checkpoint_sha256=hashlib.sha256(ck.read_bytes()).hexdigest(),
         script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

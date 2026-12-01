@@ -1,5 +1,19 @@
 # Two-module DC²: run Methods and Appendix sections
 
+## From-scratch pipeline
+
+Use the [end-to-end reproduction guide](../docs/REPRODUCIBILITY.md) to train all
+required models and generate final figures without archived inputs. For example:
+
+```sh
+python -m reproduction run --out artifacts/reproduction --figures 2 3
+
+```
+
+The section-level commands below expose individual components and their existing
+path conventions; they are not a substitute for the dependency-managed pipeline.
+
+
 The canonical network implementation is [`dc2.py`](dc2.py). Section scripts orchestrate shared code in `_support/`; they do not contain duplicate networks. [Machine-readable section index](sections.json).
 
 ## Setup and command conventions

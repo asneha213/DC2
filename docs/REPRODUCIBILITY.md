@@ -1,88 +1,156 @@
-# Reproducing the manuscript analyses
+# Reproducing the manuscript figures from scratch
 
-## Available source and required data
+The `reproduction` pipeline starts with newly initialized models. It trains the
+required cohorts, evaluates autonomous behavior, fits readouts, runs perturbations
+and BOLD analyses, and assembles PDF/PNG figures. No checkpoint download, local
+`paper/` tree, or archived numerical result is required.
 
-This repository contains the two network implementations, configuration files,
-analysis and plotting scripts, tests, and packaged static figure assets. It does
-**not** include trained checkpoints, numerical result archives, manuscript LaTeX,
-or generated manuscript PDFs. The `paper/` and `artifacts/` trees are excluded
-from Git. Paths into those trees in the guides describe required inputs or
-locations where scripts write outputs; they are not downloads bundled with a clone.
+## Installation
 
-Use the [tracking guide](../two_module_network/README.md) for Figures 2–3 and the
-[navigation guide](../four_module_network/README.md) for Figures 4–6 and their
-appendix analyses. Each guide identifies commands, checkpoint cohorts, output
-paths, and dependencies. No public checkpoint download is configured in these
-instructions. Obtain the required archive separately or train the relevant models.
-
-## Environment
-
-Run from the repository root with Python 3.11 or newer:
+Clone the repository and run from its root with Python 3.11 or newer:
 
 ```sh
+git clone https://github.com/asneha213/DC2.git
+cd DC2
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
 ```
 
-`requirements-tested.txt` records a tested dependency environment. A LaTeX
-installation is needed for the standalone Figure 1 source and for compiling
-manuscript source supplied separately. PyMuPDF is used to assemble vector plots.
-Training and multi-seed decoding/permutation analyses are substantial computations;
-the guides include small checks that validate setup without reproducing full results.
+`requirements-tested.txt` records the tested direct dependency versions. For that
+environment, install it before the editable project. It is not a platform-wide
+lockfile. Figure 1 and appendix schematics require `pdflatex`, the `standalone`
+class, and TikZ (TeX Live or MacTeX). The statistical figures use Matplotlib and
+PyMuPDF; they do not require a manuscript LaTeX installation.
 
-## Cohorts and configuration
+## One command per figure
 
-| Analysis | Required trained cohort |
-| --- | --- |
-| Figures 2–3 | Five tracking conditions × seeds 1–10; 2,200 updates; validation-selected checkpoints |
-| Figures 4–5 and 6a | Navigation seeds 18–27; 1,600 updates |
-| Figure 6b,c and paired-comparison appendix | Navigation seeds 18–47; 1,600 updates |
+All commands below use one shared output directory. Models and analyses required
+by an earlier command are reused, with checksum checks, by subsequent commands.
+You can run these commands in any order. Each figure resolves its dependencies.
 
-Tracking uses `two_module_network/training_config.json` and `task_config.json`.
-Navigation uses `scripts/sensory3_snapshot_base_config.json` plus the explicit
-settings in `four_module_network/_support/train_snapshot_batch.py`, including
-sensory delay and the HPC input mask. Generic model defaults are not substitutes
-for these manuscript configurations. For saved models, restore the configuration
-recorded in each checkpoint.
+| Figure | Command | Final PDF under `artifacts/reproduction/figures/` |
+| --- | --- | --- |
+| 1: schematic | `python -m reproduction run --out artifacts/reproduction --figures 1` | `figure1.pdf` |
+| 2: tracking | `python -m reproduction run --out artifacts/reproduction --figures 2` | `figure2_coordination.pdf` |
+| 3: representations and probes | `python -m reproduction run --out artifacts/reproduction --figures 3` | `figure3_representations.pdf` |
+| 4: navigation architecture and behavior | `python -m reproduction run --out artifacts/reproduction --figures 4` | `placefields_four_regions.pdf` |
+| 5: navigation representations | `python -m reproduction run --out artifacts/reproduction --figures 5` | `figure5_combined.pdf` |
+| 6: channel perturbations and BOLD | `python -m reproduction run --out artifacts/reproduction --figures 6` | `figure6_autonomous_combined.pdf` |
 
-## Training, analysis, and figure assembly
-
-1. Train the cohort once, or restore its checkpoints and metadata at the documented
-   locations. Architecture entry points share trainers; they are not separate runs.
-2. Run the relevant evaluation and fitting actions. Population/history decoding,
-   navigation encoding/decoding, and the two BOLD proxies each have shared workflows.
-3. Assemble the saved numerical outputs into figure panels. Check each builder's
-   input paths: not every builder automatically consumes a newly trained cohort.
-
-The following dependencies are required by the current pipelines:
-
-- Tracking evaluation also checks the original 550-update checkpoint/audit cohort.
-- BOLD aggregation requires earlier BOLD fits and metadata in addition to the new
-  fits. The navigation guide lists all three required archive directories.
-- Figures 4–5 read specified saved summary tables; fresh analysis output must be
-  connected explicitly to those builder inputs.
-- Exact typography for Figures 2–4 requires archived vector bases that are not
-  distributed. The numerical analyses can be distinguished from these layout steps.
-- The Figure 2c appendix entry checks the selected environment; it does not rerun
-  the historical task-selection sweep, whose runner is not included.
-- The Figure 5b experimental illustration is attributed published data, not a
-  simulated result.
-
-Use fresh output directories when changing a protocol. Checkpoint and source
-identity checks prevent incompatible cached results from being mixed. Builders
-may write provenance manifests containing input, code, and output hashes. Their
-`--install` option copies rendered figures to the manuscript figure directory;
-some layout scripts write there directly, as documented in the package guides.
-
-## Verification
+To build every main and appendix figure:
 
 ```sh
-python -m pytest
+python -m reproduction run --out artifacts/reproduction --appendix --workers 2
+```
+
+`--appendix` adds learning curves, the combined pre-training HPC lesion figure,
+paired BOLD module comparisons, and six architecture diagrams. Outputs include:
+
+- `figures/tracking_appendix/learning_curves.pdf`
+- `figures/appendix_pretraining_hpc_lesion.pdf`
+- `figures/appendix_bold_combined.pdf`
+- `figures/two_module_sensory.pdf`, `two_module_motor.pdf`,
+  `vis_architecture.pdf`, `hpc_architecture.pdf`, `bg_architecture.pdf`,
+  and `motor_architecture.pdf`
+
+Inspect the stages without executing them:
+
+```sh
+python -m reproduction plan --out artifacts/reproduction --appendix
+```
+
+## What is trained and evaluated
+
+| Analysis | Models trained from scratch | Evaluation and fitting |
+| --- | --- | --- |
+| Figures 2–3 | Five matched tracking conditions × seeds 1–10, 2,200 updates each | Validation-selected checkpoints; new held-out tracking sessions; freshly simulated inverse and zero controllers; population/history decoding; probes and message shuffling |
+| Figures 4–5 | Navigation seeds 18–27, 1,600 updates each | Autonomous navigation; repeated-lap spatial tuning; encoding/selectivity; six continuous population readouts; reward-outcome classification |
+| Figure 6a | Same ten intact navigation networks | Seven learned channels silenced separately after training; intact and silenced networks each act autonomously; decoders refit separately; paired seed tests with 5% BH FDR across all 196 comparisons |
+| Figure 6b,c | Navigation seeds 18–47, 1,600 updates each | Both BOLD proxies; train/test normalization; whole-session residual permutation tests; paired landmark insertion and context replay |
+| HPC lesion appendix | Ten additional networks, seeds 18–27, with HPC silenced throughout training | Fresh spatial maps and population/reward decoding; return curves overlaid with seed-matched intact training |
+| Paired BOLD appendix | Same thirty intact navigation networks | Within-network module contrasts, omnibus tests, and paired comparisons |
+
+Training uses the versioned `two_module_network/training_config.json`,
+`two_module_network/task_config.json`, and
+`scripts/sensory3_snapshot_base_config.json`, with the manuscript overrides in
+`train_snapshot_batch.py`. Navigation retains the three-step sensory delay,
+original message delays, masked fixed HPC sensory input, and slow-crossing bonus
+1.65. Evaluation restores each checkpoint's configuration. The pipeline does not
+substitute generic model defaults or select models on the held-out test set.
+
+Full runs retain the original analysis sample sizes: 300 navigation sessions,
+512 BOLD training and 1,024 test sessions, 512 paired landmark sessions, and 200
+session permutations. Tracking evaluation uses eight batches of 192 sessions per
+seed. The saved configuration records the exact settings and seed cohorts.
+
+## Quick executable check
+
+```sh
+python -m reproduction run --out artifacts/reproduction-smoke --profile smoke --appendix --workers 2
+```
+
+The smoke profile still starts training from scratch and runs the fitting and
+plotting paths, but uses two seeds and two training updates, smaller navigation
+and BOLD samples, and four permutations. Tracking population decoding retains
+its full session-based split protocol. Every final smoke PDF is visibly marked.
+Reduced runs can lack outcome classes or reliably selected units; these values
+are unavailable, not substituted with successful decoding scores. Smoke results
+check software execution, not manuscript conclusions.
+
+## Outputs, restarts, and resources
+
+Each output root contains `config.json`, `logs/`, `completed/`, `tracking/`,
+`navigation/`, and `figures/`. Checkpoints, decoder results, test statistics, and
+plot inputs are retained. Completion records contain output SHA-256 hashes and
+stage runtimes. The configuration includes a source hash; different code or
+settings require a new output root so results cannot be silently mixed.
+
+Re-run the same command to resume. Completed stages are reused only if their
+recorded files still match. Navigation resumes interrupted training from its
+latest optimizer/environment/RNG snapshot. Interrupted tracking seeds restart
+from their prescribed initialization; the incomplete attempt is retained under
+`interrupted/`. Tracking completion is reused once all prescribed updates finish.
+Analysis stages reuse their completed intermediates where supported.
+
+A failed stage stops the pipeline and reports its log path. Correct environment
+problems, then rerun. If source changes are needed, use a new output directory.
+Do not delete or edit completion records to force incompatible results together.
+
+Execution is CPU based. `--workers` controls simultaneous independent seeds; the
+default is one. Training and nested decoding/permutation fits are substantial
+computations, and analysis caches can be large. More workers increase memory and
+disk pressure as well as throughput. Production runtimes depend on hardware;
+the logs provide measured times for your machine.
+
+## Static and external figure content
+
+Figure 1 and appendix schematics compile from tracked TikZ sources. The approved
+architecture layouts in Figures 2 and 4 are packaged vector assets; no simulation
+results are embedded in those architecture assets. **Figure 5b is an attributed
+published experimental comparison, not a DC² simulation.** The pipeline retains
+its packaged panel (van Beest et al., 2026); it does not claim to regenerate those
+external experimental recordings. Every DC² result panel is computed from the
+newly trained models.
+
+The pipeline writes isolated figures and does not edit or compile the manuscript,
+its captions, or its results text. Stochastic and numerical differences across
+software/hardware can affect regenerated scores; use the tested dependencies and
+recorded settings when comparing with the manuscript.
+
+## Component scripts and tests
+
+The [tracking](../two_module_network/README.md) and
+[navigation](../four_module_network/README.md) guides document the individual
+Methods/Appendix entry points. Some component scripts retain historical default
+paths or archive-audit options. The `reproduction` pipeline configures fresh paths
+and does not invoke comparisons requiring old result archives.
+
+```sh
+python -m pytest -q
 python -m ruff check .
 ```
 
-Tests requiring absent archives report skips. With a complete archive, use
-`python -m pytest --require-data` to treat missing required inputs as failures.
-Passing source-only checks does not establish numerical reproduction of analyses
-whose checkpoints or reference tables are absent.
+Archive-dependent regression tests explicitly skip when their declared inputs are
+missing. Use `pytest --require-data` only when auditing a complete historical
+archive. Smoke execution is the end-to-end check for a fresh source checkout.
